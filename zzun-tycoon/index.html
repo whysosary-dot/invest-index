@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>쭌쭌 타이쿤</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1d2e;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#unity-canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;display:block;background:#1b1d2e;outline:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffd84d;font:700 30px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;gap:18px;background:#1b1d2e}
+#bar{width:60vw;max-width:360px;height:14px;border-radius:7px;background:#333a5a;overflow:hidden}
+#fill{height:100%;width:0;background:#ff8c42;transition:width .2s}
+#msg{font-size:15px;font-weight:500;color:#cfd6ff}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="load"><div>쭌쭌 타이쿤</div><div id="bar"><div id="fill"></div></div><div id="msg">불러오는 중... 처음에는 조금 걸려요</div></div>
+<script src="Build/WebBuild.loader.js"></script>
+<script>
+var canvas = document.querySelector("#unity-canvas");
+var config = {
+  dataUrl: "Build/WebBuild.data.unityweb",
+  frameworkUrl: "Build/WebBuild.framework.js.unityweb",
+  codeUrl: "Build/WebBuild.wasm.unityweb",
+  streamingAssetsUrl: "StreamingAssets",
+  companyName: "DefaultCompany",
+  productName: "ZzunTycoon",
+  productVersion: "0.1.0",
+  matchWebGLToCanvasSize: true,
+  autoSyncPersistentDataPath: true,
+  devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+};
+createUnityInstance(canvas, config, function (p) { document.getElementById("fill").style.width = Math.round(p * 100) + "%"; })
+  .then(function () { document.getElementById("load").style.display = "none"; })
+  .catch(function (e) { document.getElementById("msg").textContent = "오류: " + e; });
+document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+</script>
+</body>
+</html>

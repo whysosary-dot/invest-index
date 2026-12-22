@@ -19,7 +19,7 @@
 <link rel="icon" href="icon.png">
 <title>쭌쭌 타이쿤</title>
 <script>
-var ZVER = "f9983521c7";
+var ZVER = "69153f60bc";
 fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ZVER; }).then(function (v) { v = v.trim(); if (/^[0-9a-f]{10}$/.test(v) && v !== ZVER && location.search.indexOf(v) < 0) location.replace(location.pathname + "?v=" + v); }).catch(function () {});
 </script>
 <script>
@@ -45,13 +45,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1d2e;touch-action:n
 <body>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
 <div id="load"><div>쭌쭌 타이쿤</div><div id="bar"><div id="fill"></div></div><div id="msg">불러오는 중... 처음에는 조금 걸려요</div></div>
-<script src="b-f9983521c7/WebBuild.loader.js"></script>
+<script src="b-69153f60bc/WebBuild.loader.js"></script>
 <script>
 var canvas = document.querySelector("#unity-canvas");
 var config = {
-  dataUrl: "b-f9983521c7/WebBuild.data.unityweb",
-  frameworkUrl: "b-f9983521c7/WebBuild.framework.js.unityweb",
-  codeUrl: "b-f9983521c7/WebBuild.wasm.unityweb",
+  dataUrl: "b-69153f60bc/WebBuild.data.unityweb",
+  frameworkUrl: "b-69153f60bc/WebBuild.framework.js.unityweb",
+  codeUrl: "b-69153f60bc/WebBuild.wasm.unityweb",
   streamingAssetsUrl: "StreamingAssets",
   companyName: "DefaultCompany",
   productName: "ZzunTycoon",

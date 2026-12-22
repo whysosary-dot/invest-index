@@ -4616,19 +4616,24 @@ const INDICATORS = [
         chartLines: ["스킨케어 TOP100", "메이크업 TOP100", "헤어 TOP100", "도구·기기 TOP100"],
         data: [
             {"label": "2026-12-21", "value": 21, "note": "medicube #2×11 · BIODANCE #3×2 · NOONI #41 · Anua #42×3 · Dr.Althea #51 · LANEIGE #58 · celimax #87 · Dr.Melaxin #90", "derived": true},
+            {"label": "2026-12-23", "value": 22, "note": "medicube #1×11 · BIODANCE #3×2 · NOONI #37 · Anua #39×3 · Dr.Althea #47 · LANEIGE #62×2 · celimax #75 · Dr.Melaxin #95", "derived": true},
         ],
         products: [
             { name: "스킨케어 TOP100", data: [
                 {"label": "2026-12-21", "value": 31},
+                {"label": "2026-12-23", "value": 33},
             ] },
             { name: "메이크업 TOP100", data: [
                 {"label": "2026-12-21", "value": 4},
+                {"label": "2026-12-23", "value": 4},
             ] },
             { name: "헤어 TOP100", data: [
                 {"label": "2026-12-21", "value": 0},
+                {"label": "2026-12-23", "value": 0},
             ] },
             { name: "도구·기기 TOP100", data: [
                 {"label": "2026-12-21", "value": 0},
+                {"label": "2026-12-23", "value": 0},
             ] },
         ],
         tableHeaders: ["날짜", "상품 수", "전일比", "한국 브랜드 (최고순위) · 신규"],
@@ -4653,28 +4658,36 @@ const INDICATORS = [
         chartLines: ["BIODANCE", "NOONI", "Anua", "Dr.Althea", "LANEIGE", "celimax", "Dr.Melaxin"],
         data: [
             {"label": "2026-12-21", "value": 2, "note": "에이피알"},
+            {"label": "2026-12-23", "value": 1, "note": "에이피알"},
         ],
         products: [
             { name: "BIODANCE", data: [
                 {"label": "2026-12-21", "value": 3},
+                {"label": "2026-12-23", "value": 3},
             ] },
             { name: "NOONI", data: [
                 {"label": "2026-12-21", "value": 41},
+                {"label": "2026-12-23", "value": 37},
             ] },
             { name: "Anua", data: [
                 {"label": "2026-12-21", "value": 42},
+                {"label": "2026-12-23", "value": 39},
             ] },
             { name: "Dr.Althea", data: [
                 {"label": "2026-12-21", "value": 51},
+                {"label": "2026-12-23", "value": 47},
             ] },
             { name: "LANEIGE", data: [
                 {"label": "2026-12-21", "value": 58},
+                {"label": "2026-12-23", "value": 62},
             ] },
             { name: "celimax", data: [
                 {"label": "2026-12-21", "value": 87},
+                {"label": "2026-12-23", "value": 75},
             ] },
             { name: "Dr.Melaxin", data: [
                 {"label": "2026-12-21", "value": 90},
+                {"label": "2026-12-23", "value": 95},
             ] },
         ],
         tableHeaders: ["날짜", "순위", "전일比(계단)", "비고"],
@@ -4689,29 +4702,29 @@ const INDICATORS = [
     {
         id: "kb_amz_watch",
         mainName: "뷰티 전체 최고순위",
-        name: "아마존 속 한국 브랜드 관찰 목록 (2026-12-21)",
+        name: "아마존 속 한국 브랜드 관찰 목록 (2026-12-23)",
         unit: "위",
         type: "manual",
         category: "K-뷰티 아마존",
         source: "Amazon.com Best Sellers 5개 목록(뷰티 전체·스킨케어·메이크업·헤어·도구) TOP100 · 회사 연결은 Claude 분류",
         color: "#0f766e",
         reverseY: true,
-        desc: "오늘 5개 목록 중 어디든 100위 안에 든 한국 브랜드 전부입니다. 파란 이름 = 국내 상장사 브랜드. 가로축은 날짜가 아니라 브랜드이고, 999 = 뷰티 전체 100위 밖(하위 목록에만 있음). NEW = 오늘 처음 잡힌 브랜드. 미분류 브랜드 없음.",
+        desc: "오늘 5개 목록 중 어디든 100위 안에 든 한국 브랜드 전부입니다. 파란 이름 = 국내 상장사 브랜드. 가로축은 날짜가 아니라 브랜드이고, 999 = 뷰티 전체 100위 밖(하위 목록에만 있음). NEW = 오늘 처음 잡힌 브랜드. 아직 분류하지 않은 브랜드 11개: swcandy shower(뷰티 전체 #87), degree men(뷰티 전체 #93), old spice(뷰티 전체 #94), gifts for(스킨케어 #98), tower 28(스킨케어 #100), prime prometics(메이크업 #99), remington shine(헤어 #36), marc anthony(헤어 #48), garnier nutrisse(헤어 #56), toppik hair(헤어 #59), lottabody coconut(헤어 #64)",
         data: [
-            {"label": "medicube", "value": 2, "note": "에이피알 278470 · 전체 TOP100 11개 · 스킨케어 #2×13 · 처음 2026-12-21", "listed": true, "prev7": null, "isNew": false},
+            {"label": "medicube", "value": 1, "note": "에이피알 278470 · 전체 TOP100 11개 · 스킨케어 #1×13 · 처음 2026-12-21", "listed": true, "prev7": null, "isNew": false},
             {"label": "BIODANCE", "value": 3, "note": "뷰티셀렉션(비상장) · 전체 TOP100 2개 · 스킨케어 #3×2 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
-            {"label": "NOONI", "value": 41, "note": "미미박스(비상장) · 전체 TOP100 1개 · 스킨케어 #25 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
-            {"label": "Anua", "value": 42, "note": "더파운더즈(비상장) · 전체 TOP100 3개 · 스킨케어 #26×3 · 메이크업 #46 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
-            {"label": "Dr.Althea", "value": 51, "note": "비상장 · 전체 TOP100 1개 · 스킨케어 #30 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
-            {"label": "LANEIGE", "value": 58, "note": "아모레퍼시픽 090430 · 전체 TOP100 1개 · 스킨케어 #35×2 · 메이크업 #74 · 처음 2026-12-21", "listed": true, "prev7": null, "isNew": false},
-            {"label": "celimax", "value": 87, "note": "비상장 · 전체 TOP100 1개 · 스킨케어 #52 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
-            {"label": "Dr.Melaxin", "value": 90, "note": "비상장 · 전체 TOP100 1개 · 스킨케어 #53×3 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
-            {"label": "COSRX", "value": 999, "note": "아모레퍼시픽 090430 · 전체 TOP100 0개 · 스킨케어 #66×2 · 처음 2026-12-21", "listed": true, "prev7": null, "isNew": false},
-            {"label": "Abib", "value": 999, "note": "비상장 · 전체 TOP100 0개 · 스킨케어 #89 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
-            {"label": "Beauty of Joseon", "value": 999, "note": "구다이글로벌(비상장) · 전체 TOP100 0개 · 스킨케어 #98 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
-            {"label": "ILLIYOON", "value": 999, "note": "아모레퍼시픽 090430 · 전체 TOP100 0개 · 스킨케어 #100 · 처음 2026-12-21", "listed": true, "prev7": null, "isNew": false},
-            {"label": "Laka", "value": 999, "note": "라카코스메틱스(비상장) · 전체 TOP100 0개 · 메이크업 #29 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
-            {"label": "MISSHA", "value": 999, "note": "에이블씨엔씨 078520 · 전체 TOP100 0개 · 메이크업 #69 · 처음 2026-12-21", "listed": true, "prev7": null, "isNew": false},
+            {"label": "NOONI", "value": 37, "note": "미미박스(비상장) · 전체 TOP100 1개 · 스킨케어 #23 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
+            {"label": "Anua", "value": 39, "note": "더파운더즈(비상장) · 전체 TOP100 3개 · 스킨케어 #24×4 · 메이크업 #47 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
+            {"label": "Dr.Althea", "value": 47, "note": "비상장 · 전체 TOP100 1개 · 스킨케어 #29 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
+            {"label": "LANEIGE", "value": 62, "note": "아모레퍼시픽 090430 · 전체 TOP100 2개 · 스킨케어 #39×2 · 메이크업 #55 · 처음 2026-12-21", "listed": true, "prev7": null, "isNew": false},
+            {"label": "celimax", "value": 75, "note": "비상장 · 전체 TOP100 1개 · 스킨케어 #48 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
+            {"label": "Dr.Melaxin", "value": 95, "note": "비상장 · 전체 TOP100 1개 · 스킨케어 #54×3 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
+            {"label": "COSRX", "value": 999, "note": "아모레퍼시픽 090430 · 전체 TOP100 0개 · 스킨케어 #63×3 · 처음 2026-12-21", "listed": true, "prev7": null, "isNew": false},
+            {"label": "Beauty of Joseon", "value": 999, "note": "구다이글로벌(비상장) · 전체 TOP100 0개 · 스킨케어 #85 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
+            {"label": "Abib", "value": 999, "note": "비상장 · 전체 TOP100 0개 · 스킨케어 #86 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
+            {"label": "ILLIYOON", "value": 999, "note": "아모레퍼시픽 090430 · 전체 TOP100 0개 · 스킨케어 #92 · 처음 2026-12-21", "listed": true, "prev7": null, "isNew": false},
+            {"label": "Laka", "value": 999, "note": "라카코스메틱스(비상장) · 전체 TOP100 0개 · 메이크업 #25 · 처음 2026-12-21", "listed": false, "prev7": null, "isNew": false},
+            {"label": "MISSHA", "value": 999, "note": "에이블씨엔씨 078520 · 전체 TOP100 0개 · 메이크업 #70 · 처음 2026-12-21", "listed": true, "prev7": null, "isNew": false},
         ],
         tableHeaders: ["브랜드", "뷰티 전체 최고순위", "7일 전比", "회사 · TOP100 상품 수 · 다른 목록 · 처음 잡힌 날"],
         tableRow(d, i, arr) {

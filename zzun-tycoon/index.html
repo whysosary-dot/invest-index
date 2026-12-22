@@ -19,8 +19,19 @@
 <link rel="icon" href="icon.png">
 <title>쭌쭌 타이쿤</title>
 <script>
-var ZVER = "fb49545ab1";
+var ZVER = "f9983521c7";
 fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ZVER; }).then(function (v) { v = v.trim(); if (/^[0-9a-f]{10}$/.test(v) && v !== ZVER && location.search.indexOf(v) < 0) location.replace(location.pathname + "?v=" + v); }).catch(function () {});
+</script>
+<script>
+/* ZAUD: 무음 스위치가 켜져 있어도 게임 소리가 나게 하고, 화면을 만지면 소리를 깨운다 */
+(function () {
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  var C = window.AudioContext || window.webkitAudioContext, L = []; if (!C) return;
+  function W(o) { var c = o ? new C(o) : new C(); L.push(c); return c; } W.prototype = C.prototype; window.AudioContext = window.webkitAudioContext = W;
+  function wake() { L.forEach(function (c) { if (c.state !== "running" && !document.hidden) c.resume().catch(function () {}); }); }
+  ["touchstart", "touchend", "pointerup", "mousedown", "keydown"].forEach(function (n) { document.addEventListener(n, wake, true); });
+  document.addEventListener("visibilitychange", function () { L.forEach(function (c) { if (document.hidden) c.suspend().catch(function () {}); else c.resume().catch(function () {}); }); });
+})();
 </script>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#1b1d2e;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -34,13 +45,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1d2e;touch-action:n
 <body>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
 <div id="load"><div>쭌쭌 타이쿤</div><div id="bar"><div id="fill"></div></div><div id="msg">불러오는 중... 처음에는 조금 걸려요</div></div>
-<script src="b-fb49545ab1/WebBuild.loader.js"></script>
+<script src="b-f9983521c7/WebBuild.loader.js"></script>
 <script>
 var canvas = document.querySelector("#unity-canvas");
 var config = {
-  dataUrl: "b-fb49545ab1/WebBuild.data.unityweb",
-  frameworkUrl: "b-fb49545ab1/WebBuild.framework.js.unityweb",
-  codeUrl: "b-fb49545ab1/WebBuild.wasm.unityweb",
+  dataUrl: "b-f9983521c7/WebBuild.data.unityweb",
+  frameworkUrl: "b-f9983521c7/WebBuild.framework.js.unityweb",
+  codeUrl: "b-f9983521c7/WebBuild.wasm.unityweb",
   streamingAssetsUrl: "StreamingAssets",
   companyName: "DefaultCompany",
   productName: "ZzunTycoon",

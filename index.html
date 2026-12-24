@@ -441,7 +441,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"bd2_gp_rank": "2026-12-24", "bd2_ios_rank": "2026-12-24", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-23", "enki_chat_daily": "2026-12-24", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "nikke_gp_rank": "2026-12-24", "nikke_ios_rank": "2026-12-24", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-24"};
+const IND_UPDATED = {"bd2_gp_rank": "2026-12-24", "bd2_ios_rank": "2026-12-24", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-23", "enki_chat_daily": "2026-12-24", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-24", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "nikke_gp_rank": "2026-12-24", "nikke_ios_rank": "2026-12-24", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-24"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -825,6 +825,74 @@ const INDICATORS = [
                 { v: d.value.toLocaleString(), align: "right" },
                 { v: mom !== null ? fmtPct(mom) : "–", align: "right", color: pctColor(mom) },
                 { v: d.note || "Steam Most Played", isHtml: false },
+            ];
+        }
+    },
+    {
+        id: "jmtba",
+        name: "일본공작기계 총 수주",
+        company: "DN오토모티브",
+        unit: "억엔",
+        type: "manual",
+        category: "경제지표",
+        source: "Trading Economics / JMTBA",
+        color: "#58a6ff",
+        data: [
+            // ── 2024년 ──
+            { label: "2024-01", value: 1100.0, src: "https://www.jmtba.or.jp/english/category/machine-tool-statistics/", note: "JMTBA 공식" },
+            { label: "2024-02", value: 1140.0, src: "https://www.jmtba.or.jp/english/category/machine-tool-statistics/", note: "JMTBA 공식" },
+            { label: "2024-03", value: 1350.0, src: "https://www.jmtba.or.jp/english/category/machine-tool-statistics/", note: "JMTBA 공식" },
+            { label: "2024-04", value: 1209.0, src: "https://seisanzai-japan.com/article/p4812/", note: "Seisanzai" },
+            { label: "2024-05", value: 1215.0, note: "연간합계 보간 추정" },
+            { label: "2024-06", value: 1235.0, note: "연간합계 보간 추정" },
+            { label: "2024-07", value: 1239.0, src: "https://seisanzai-japan.com/article/p4951/", note: "Seisanzai" },
+            { label: "2024-08", value: 1193.0, note: "연간합계 보간 추정" },
+            { label: "2024-09", value: 1253.0, src: "https://seisanzai-japan.com/article/p5043/", note: "Seisanzai" },
+            { label: "2024-10", value: 1224.2, src: "https://www.jmtba.or.jp/english/category/machine-tool-statistics/", note: "JMTBA 공식" },
+            { label: "2024-11", value: 1262.0, note: "연간합계 보간 추정" },
+            { label: "2024-12", value: 1430.9, src: "https://seisanzai-japan.com/article/p5244/", note: "Seisanzai" },
+            // ── 2025년 ──
+            { label: "2025-01", value: 1137.0, src: "https://seisanzai-japan.com/article/p5490/", note: "Seisanzai" },
+            { label: "2025-02", value: 1181.0, src: "https://seisanzai-japan.com/article/p5490/", note: "Seisanzai" },
+            { label: "2025-03", value: 1510.0, src: "https://seisanzai-japan.com/article/p5490/", note: "Seisanzai" },
+            { label: "2025-04", value: 1302.0, src: "https://seisanzai-japan.com/article/p5490/", note: "Seisanzai" },
+            { label: "2025-05", value: 1287.0, src: "https://seisanzai-japan.com/article/p5630/", note: "Seisanzai" },
+            { label: "2025-06", value: 1331.0, src: "https://seisanzai-japan.com/article/p5630/", note: "Seisanzai" },
+            { label: "2025-07", value: 1283.0, src: "https://seisanzai-japan.com/article/p5878/", note: "Seisanzai" },
+            { label: "2025-08", value: 1201.0, src: "https://www.jmtba.or.jp/english/wjmtbap/wp-content/uploads/2025/08/JMTBA-NOTES-2025-08.pdf", note: "JMTBA PDF" },
+            { label: "2025-09", value: 1391.0, src: "https://seisanzai-japan.com/article/p5878/", note: "Seisanzai" },
+            { label: "2025-10", value: 1434.0, src: "https://seisanzai-japan.com/article/p5946/", note: "Seisanzai" },
+            { label: "2025-11", value: 1370.1, src: "https://seisanzai-japan.com/article/p6016/", note: "Seisanzai" },
+            { label: "2025-12", value: 1586.4, src: "https://www.freightwaves.com/news/japanese-machine-tool-orders-surge-in-december-2025-signaling-robust-industrial-momentum", note: "FreightWaves" },
+            // ── 2026년 ──
+            { label: "2026-01", value: 1455.9, src: "https://seisanzai-japan.com/article/p6100/", note: "Seisanzai" },
+            { label: "2026-02", value: 1467.8, src: "https://www.rttnews.com/3629354/japan-machine-tool-orders-surge-24-2.aspx", note: "RTTNews" },
+            { label: "2026-03", value: 1935.1, src: "https://ko.tradingeconomics.com/japan/machine-tool-orders", note: "Trading Economics (193,506百万円, YoY+28.1%)" },
+            { label: "2026-04", value: 1889.7, src: "https://ko.tradingeconomics.com/japan/machine-tool-orders", note: "Trading Economics (188,971百万円, YoY+45.1%)" },
+            { label: "2026-05", value: 1768.3, src: "https://ko.tradingeconomics.com/japan/machine-tool-orders", note: "Trading Economics (176,833百万円, YoY+37.4%)" },
+            { label: "2026-06", value: 2035.2, src: "https://tradingeconomics.com/japan/machine-tool-orders", note: "Trading Economics (203,515百万円)" },
+            { label: "2026-07", value: 1931.0, src: "https://tradingeconomics.com/japan/machine-tool-orders", note: "Trading Economics (193,102百万円)" },
+            { label: "2026-08", value: 1978.8, src: "https://tradingeconomics.com/japan/machine-tool-orders", note: "Trading Economics (197,880百万円)" },
+            { label: "2026-09", value: 2232.1, src: "https://tradingeconomics.com/japan/machine-tool-orders", note: "Trading Economics (223,209百万円)" },
+            { label: "2026-10", value: 2043.8, src: "https://tradingeconomics.com/japan/machine-tool-orders", note: "Trading Economics (204,377百万円)" },
+            { label: "2026-11", value: 2003.1, src: "https://tradingeconomics.com/japan/machine-tool-orders", note: "Trading Economics (200,309百万円)" },
+            // ↑ 새 데이터를 여기에 추가
+        ],
+        tableHeaders: ["월", "총 수주 (억엔)", "전월비", "전년동월비", "출처"],
+        tableRow(d, i, arr) {
+            const prev = i > 0 ? arr[i - 1] : null;
+            const yoyRef = arr.find(r => {
+                const [y, m] = d.label.split("-");
+                return r.label === `${parseInt(y) - 1}-${m}`;
+            });
+            const mom = prev ? ((d.value - prev.value) / prev.value * 100).toFixed(1) : null;
+            const yoy = yoyRef ? ((d.value - yoyRef.value) / yoyRef.value * 100).toFixed(1) : null;
+            return [
+                d.label,
+                { v: d.value.toLocaleString(), align: "right" },
+                { v: mom !== null ? fmtPct(mom) : "–", align: "right", color: pctColor(mom) },
+                { v: yoy !== null ? fmtPct(yoy) : "–", align: "right", color: pctColor(yoy) },
+                { v: d.src ? `<a href="${d.src}" target="_blank" style="color:var(--accent-blue);text-decoration:none">${d.note || '링크'}</a>` : (d.note || '–'), isHtml: true },
             ];
         }
     }

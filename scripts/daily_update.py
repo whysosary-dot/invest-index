@@ -150,6 +150,11 @@ def verify(content):
     return True
 
 def save(content):
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from ind_stamp import stamp
+        content = stamp(load(), content)   # 2026-12-24: 지표별 마지막 갱신일 기록(IND_UPDATED)
+    except Exception as e:
+        print('IND_UPDATED 기록 생략:', e)
     if not verify(content):
         print('원본 유지, exit 1'); sys.exit(1)
     with open(IDX, 'w', encoding='utf-8') as f:

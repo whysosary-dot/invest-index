@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""엔키AX 탑툰챗 지표 3개(enki_chat_daily · enki_top_char_views · enki_chat_comments_m)를
+"""엔키AX 탑툰챗 지표 1개(enki_chat_daily — 나머지 2개는 2026-12-24 삭제)를
 제3자 트래커(github.com/yunhee2368/toptoon-tracker) CSV 로 전부 다시 계산해 index.html 의 해당 줄만 교체한다.
 
 사용: python3 scripts/enki_update.py <tracker 클론 경로> [index.html 경로]
@@ -53,9 +53,9 @@ def main():
     lines = open(IDX, encoding='utf-8').read().split('\n')
     pos = {}
     for i, l in enumerate(lines):
-        m = re.match(r'\s+\{"id": "(enki_chat_daily|enki_top_char_views|enki_chat_comments_m)"', l)
+        m = re.match(r'\s+\{"id": "(enki_chat_daily)"', l)
         if m: pos[m.group(1)] = i
-    assert len(pos) == 3, f'엔키AX 지표 줄을 못 찾음: {list(pos)}'
+    assert len(pos) == 1, f'엔키AX 지표 줄을 못 찾음: {list(pos)}'
     old = {k: json.loads(lines[i].strip().rstrip(',')) for k, i in pos.items()}
     new = {k: dict(v) for k, v in old.items()}
     chg = []
@@ -70,25 +70,7 @@ def main():
     jp7 = sum(v for d, v, *_ in jp if d in last7) / len(last7); kr7 = sum(kr[d] for d in last7 if d in kr) / max(1, len([d for d in last7 if d in kr]))
     o['desc'] = re.sub(r'일일 대화량이 한국의 [^(]*?따라옴', f'최근 7일 평균 일일 대화량이 한국의 {jp7 / kr7 * 100:.0f}% 수준(일본 {jp7:,.0f}건 · 한국 {kr7:,.0f}건)', o['desc'])
 
-    # ② 1위 캐릭터 누적 조회
-    j = top_char('JP'); k = top_char('KR'); o = new['enki_top_char_views']
-    o['data'] = [{'label': d, 'value': round(v / 1e4, 1), 'note': f'{nm} · 누적 조회 {v:,}회 · 누적 대화 {c:,}건', 'src': SRC} for d, v, c, nm in j]
-    o['products'] = [{'name': o['chartLines'][0], 'data': [{'label': d, 'value': round(v / 1e4, 1)} for d, v, c, nm in k]}]
-    if j[-1][3].replace(' ', '') not in o['mainName'].replace(' ', '') or k[-1][3] not in o['chartLines'][0]:
-        chg.append(f'★대화 수 1위 캐릭터 바뀜: 일본 {j[-1][3]} · 한국 {k[-1][3]} (이름표 확인 필요)')
-    g = lambda s: (s[-1][1] / s[0][1] - 1) * 100
-    o['desc'] = re.sub(r'\d+주 동안 .*? — ', f'{j[0][0][5:]}~{j[-1][0][5:]} {j[-1][3]} {g(j):+.0f}%({j[0][1]/1e4:,.0f}만 → {j[-1][1]/1e4:,.0f}만 회), {k[-1][3]} {g(k):+.0f}%({k[0][1]/1e4:,.0f}만 → {k[-1][1]/1e4:,.0f}만 회) — ', o['desc'])
-
-    # ③ 월간 댓글 (진행 중인 달 제외)
-    cur = datetime.utcnow().strftime('%Y-%m') if False else __import__('time').strftime('%Y-%m', __import__('time').gmtime(__import__('time').time() + 9 * 3600))  # 진행 중인 달(KST)
-    cm = defaultdict(dict)
-    for r in rows('comments_monthly.csv'):
-        if r['month'] < cur: cm[r['region']][r['month']] = int(r['comments'])
-    o = new['enki_chat_comments_m']
-    o['data'] = [{'label': m, 'value': v, 'src': SRC, 'note': '월간 댓글 수 (트래커)'} for m, v in sorted(cm['JP'].items())]
-    o['products'] = [{'name': o['chartLines'][0], 'data': [{'label': m, 'value': v} for m, v in sorted(cm['KR'].items())]}]
-    J = sorted(cm['JP'].items()); K = sorted(cm['KR'].items()); pk = max(K, key=lambda x: x[1]); mo = lambda m: f'{int(m[5:])}월'
-    o['desc'] = re.sub(r'일본 댓글은 .*$', f'일본 댓글은 {mo(J[1][0])} {J[1][1]:,}건 → {mo(J[-1][0])} {J[-1][1]:,}건, 한국은 {mo(pk[0])} {pk[1]:,}건이 정점이고 {mo(K[-1][0])} {K[-1][1]:,}건(Claude 판단: 한국은 정체, 일본은 성장 초기 — 월마다 자동 갱신되는 숫자이니 판단은 숫자와 함께 다시 볼 것).', o['desc'])
+    # ②·③(1위 캐릭터 조회수·월간 댓글)은 2026-12-24 사용자 요청으로 Index 탭에서 삭제
 
     for kk in pos:
         if new[kk] != old[kk]:
@@ -97,6 +79,11 @@ def main():
     if not [c for c in chg if not c.startswith('★')]:
         print('엔키AX 변경 없음', *chg); return
     txt = '\n'.join(lines)
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from ind_stamp import stamp
+        txt = stamp(open(IDX, encoding='utf-8').read(), txt)
+    except Exception as ex:
+        print('IND_UPDATED 기록 생략:', ex)
     txt = re.sub(r"(DATA_UPDATED\s*=\s*['\"])[^'\"]*", lambda m: m.group(1) + datetime.now().strftime('%Y-%m-%d'), txt, count=1)
     # JS 문법 검사
     scr = '\n'.join(re.findall(r'<script>(.*?)</script>', txt, re.S))

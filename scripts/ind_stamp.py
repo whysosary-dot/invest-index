@@ -15,13 +15,17 @@ def _segs(h):
         out.setdefault(m.group(1), h[m.start():end])
     return out
 def stamp(old, new, today=None):
-    m = re.search(r'const IND_UPDATED = (\{.*?\});', new)
-    if not m: return new
     today = today or (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).strftime('%Y-%m-%d')
-    try: cur = json.loads(m.group(1))
-    except Exception: cur = {}
     so, sn = _segs(old), _segs(new)
+    # 2026-12-24 Index 탭 개편: 사용자가 지운 지표를 갱신 스크립트가 다시 만들지 못하게 막는다
+    added = [i for i in sn if i not in so]
+    if added and so:
+        raise SystemExit(f'Index 탭에서 삭제된 지표라 반영하지 않음(다시 만들지 않음): {", ".join(added)}')
     ch = [i for i, s in sn.items() if so.get(i) != s]
     if not ch: return new
+    m = re.search(r'const IND_UPDATED = (\{.*?\});', new)
+    if not m: return new
+    try: cur = json.loads(m.group(1))
+    except Exception: cur = {}
     for i in ch: cur[i] = today
     return new[:m.start(1)] + json.dumps(cur, ensure_ascii=False, sort_keys=True) + new[m.end(1):]

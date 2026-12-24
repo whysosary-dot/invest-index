@@ -55,6 +55,8 @@ def main():
     for i, l in enumerate(lines):
         m = re.match(r'\s+\{"id": "(enki_chat_daily)"', l)
         if m: pos[m.group(1)] = i
+    if not pos:
+        print('엔키AX 지표는 Index 탭에서 삭제됨(2026-12-24) — 건너뜀'); return
     assert len(pos) == 1, f'엔키AX 지표 줄을 못 찾음: {list(pos)}'
     old = {k: json.loads(lines[i].strip().rstrip(',')) for k, i in pos.items()}
     new = {k: dict(v) for k, v in old.items()}

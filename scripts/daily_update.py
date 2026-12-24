@@ -409,6 +409,49 @@ def fetch_casinos(content, changes):
 
 # ───────────────────── main ─────────────────────
 
+# 게임 매출 순위 (2026-12-24 추가) — 애플 앱스토어 게임 매출 순위 피드(국가별 TOP100)에서 순위를 읽어 매일 한 점씩 쌓는다.
+# 100위 밖인 날은 점을 찍지 않는다(그래프가 끊기는 것이 정상). main 계열 = order[0] 국가, 나머지는 products[N].
+APPSTORE_GAMES = {
+    'bd2_ios_rank':   {'ids': {'6450099588'}, 'order': ['tw', 'hk', 'kr', 'jp', 'us']},                 # 브라운더스트2 (네오위즈)
+    'nikke_ios_rank': {'ids': {'1585915174', '1630883882'}, 'order': ['jp', 'kr', 'tw', 'hk', 'us']},   # 승리의 여신: 니케 (시프트업) — 대만·홍콩은 앱이 따로
+}
+APPSTORE_CN = {'kr': '한국', 'jp': '일본', 'tw': '대만', 'hk': '홍콩', 'us': '미국'}
+
+def fetch_appstore_ranks(content, changes):
+    import urllib.request
+    label = os.environ.get('AS_LABEL') or datetime.now().strftime('%Y-%m-%d')
+    games = {g: o for g, o in APPSTORE_GAMES.items() if indicator_span(content, g)}
+    if not games:
+        print('  앱스토어 순위: 대상 지표 없음 — skip'); return content
+    ranks = {g: {} for g in games}
+    for cc in APPSTORE_CN:
+        try:
+            rq = urllib.request.Request(f'https://itunes.apple.com/{cc}/rss/topgrossingapplications/limit=200/genre=6014/json', headers={'User-Agent': UA['User-Agent']})
+            feed = json.loads(urllib.request.urlopen(rq, timeout=20).read().decode('utf-8'))
+            entries = feed.get('feed', {}).get('entry', [])
+            if len(entries) < 50:
+                print(f'  앱스토어 {cc}: 항목 {len(entries)}개뿐 — 이 나라는 건너뜀'); continue
+            for i, e in enumerate(entries, 1):
+                aid = e.get('id', {}).get('attributes', {}).get('im:id')
+                for g, o in games.items():
+                    if aid in o['ids'] and cc not in ranks[g]:
+                        ranks[g][cc] = i
+        except Exception as e:
+            print(f'  앱스토어 {cc} skip: {e}')
+    for g, o in games.items():
+        got = []
+        for n, cc in enumerate(o['order']):
+            if cc not in ranks[g]:
+                continue
+            try:
+                content, ok = append_point(content, g, label, ranks[g][cc], note=f'앱스토어 {APPSTORE_CN[cc]} 게임 매출 {ranks[g][cc]}위', product=(None if n == 0 else n - 1))
+                if ok: got.append(f'{APPSTORE_CN[cc]} {ranks[g][cc]}위')
+            except Exception as e:
+                print(f'  {g} {cc} skip: {e}')
+        if got: changes.append(f'{g} {label}: ' + ', '.join(got))
+        else: print(f'  {g}: 오늘 100위 안 없음 또는 이미 기록됨')
+    return content
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'last'
     content = load()
@@ -449,6 +492,7 @@ def main():
         print('· Palm Pals (Google Trends)...'); content = fetch_palm_pals(content, changes)
         print('· 카지노 3사 (DART)...'); content = fetch_casinos(content, changes)
         print('· 클락슨 신조선가 (텔레그램 웹 미리보기)...'); content = fetch_clarksons_web(content, changes)
+        print('· 게임 매출 순위 (애플 앱스토어)...'); content = fetch_appstore_ranks(content, changes)
         if not changes:
             print('\n변경 없음 — 저장/커밋 불필요'); return
         content = bump_data_updated(content)

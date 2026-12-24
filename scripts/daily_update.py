@@ -493,6 +493,53 @@ def fetch_gplay_ranks(content, changes):
         else: print(f'  {g}: 오늘 200위 안 없음 또는 이미 기록됨')
     return content
 
+# 선종별 신조선가 (2026-12-24 추가) — 강경태 텔레그램 주간 글의 「주목할 선종과 선형」 가격(백만달러).
+# 글에 실리지 않은 주는 점이 없고, 차트가 앞뒤 점을 직선으로 잇는다. (지표, products 인덱스 또는 None=대표선, 글 속 선형 이름, 규격 앞부분)
+SHIP_PX = [
+    ('ship_px_tanker', None, 'VLCC', '315'), ('ship_px_tanker', 0, 'Suezmax', '156'), ('ship_px_tanker', 1, 'Aframax', '113'), ('ship_px_tanker', 2, 'LR1', '73'), ('ship_px_tanker', 3, 'MR', '47'),
+    ('ship_px_container', None, 'Neo-panamax', '13-14K'), ('ship_px_container', 0, 'Feeder', '1,800'),
+    ('ship_px_gas', None, 'Conventional', '174K'), ('ship_px_gas', 0, 'VLGC', '88'), ('ship_px_gas', 1, 'VLAC', '88'),
+]
+
+def parse_ship_prices(texts):
+    ENT = re.compile(r'@\s*([^\n(]+?)\s*\(([^)\n]*)\)\s*\n((?:\s*-\s*\d{2}년\s*\d{1,2}월\s*\d{1,2}일\s*:\s*[\d.,]+\s*백만달러\s*\n?)+)')
+    PT = re.compile(r'(\d{2})년\s*(\d{1,2})월\s*(\d{1,2})일\s*:\s*([\d.,]+)\s*백만달러')
+    out = {}
+    for t in texts:
+        if '신조선가' not in t or '@' not in t: continue
+        for name, spec, body in ENT.findall(t):
+            for yy, mo, d, v in PT.findall(body):
+                out.setdefault((name.strip(), spec.strip()), {}).setdefault(f'20{yy}-{int(mo):02d}-{int(d):02d}', float(v.replace(',', '')))
+    return out
+
+def fetch_ship_prices(content, changes):
+    import requests, html as _html
+    from urllib.parse import quote
+    if not any(indicator_span(content, g) for g, _, _, _ in SHIP_PX):
+        print('  선종별 신조선가: 대상 지표 없음 — skip'); return content
+    try:
+        r = requests.get('https://t.me/s/enc210406?q=' + quote('신조선가 지수'), headers={'User-Agent': UA['User-Agent']}, timeout=25); r.raise_for_status()
+        blocks = re.findall(r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', r.text, re.S)
+        data = parse_ship_prices([_html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<br\s*/?>', '\n', b))) for b in blocks])
+    except Exception as e:
+        print(f'  선종별 신조선가 skip: {e}'); return content
+    n = 0
+    for g, prod, name, spec0 in SHIP_PX:
+        if not indicator_span(content, g): continue
+        pts = {}
+        for (nm, sp), d in data.items():
+            if nm == name and sp.startswith(spec0): pts.update(d)
+        last = last_label(content, g, product=prod) or '0000-00-00'
+        for lab in sorted(pts):
+            if lab <= last or not (5 <= pts[lab] <= 2000): continue
+            try:
+                content, ok = append_point(content, g, lab, pts[lab], note=None if prod is not None else f'{name} · 강경태 텔레그램', product=prod)
+                if ok: n += 1; changes.append(f'{g} {name} {lab} = {pts[lab]}')
+            except Exception as e:
+                print(f'  {g} {name} skip: {e}')
+    if not n: print('  선종별 신조선가: 새 주간 값 없음')
+    return content
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'last'
     content = load()
@@ -533,6 +580,7 @@ def main():
         print('· Palm Pals (Google Trends)...'); content = fetch_palm_pals(content, changes)
         print('· 카지노 3사 (DART)...'); content = fetch_casinos(content, changes)
         print('· 클락슨 신조선가 (텔레그램 웹 미리보기)...'); content = fetch_clarksons_web(content, changes)
+        print('· 선종별 신조선가 (텔레그램 웹 미리보기)...'); content = fetch_ship_prices(content, changes)
         print('· 게임 매출 순위 (애플 앱스토어)...'); content = fetch_appstore_ranks(content, changes)
         print('· 게임 매출 순위 (구글플레이)...'); content = fetch_gplay_ranks(content, changes)
         if not changes:

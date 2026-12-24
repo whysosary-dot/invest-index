@@ -452,6 +452,47 @@ def fetch_appstore_ranks(content, changes):
         else: print(f'  {g}: 오늘 100위 안 없음 또는 이미 기록됨')
     return content
 
+# 구글플레이 게임 매출 순위 (2026-12-24 추가) — scripts/gplay_ranks.py (TOP200). 200위 밖인 날은 점을 찍지 않는다.
+GPLAY_GAMES = {
+    'bd2_gp_rank':   {'ids': {'com.neowizgames.game.browndust2'}, 'order': ['tw', 'hk', 'kr', 'jp', 'us']},            # 브라운더스트2 (네오위즈)
+    'nikke_gp_rank': {'ids': {'com.proximabeta.nikke', 'com.gamamobi.nikke'}, 'order': ['jp', 'kr', 'tw', 'hk', 'us']},  # 니케 (시프트업) — 대만·홍콩은 앱이 따로
+}
+
+def fetch_gplay_ranks(content, changes):
+    label = os.environ.get('AS_LABEL') or datetime.now().strftime('%Y-%m-%d')
+    games = {g: o for g, o in GPLAY_GAMES.items() if indicator_span(content, g)}
+    if not games:
+        print('  구글플레이 순위: 대상 지표 없음 — skip'); return content
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from gplay_ranks import top_grossing_games
+    except Exception as e:
+        print(f'  구글플레이 순위 skip(모듈): {e}'); return content
+    ranks = {g: {} for g in games}
+    for cc in APPSTORE_CN:
+        try:
+            ids = top_grossing_games(cc)
+            if len(ids) < 50:
+                print(f'  구글플레이 {cc}: 항목 {len(ids)}개뿐 — 이 나라는 건너뜀'); continue
+            for i, aid in enumerate(ids, 1):
+                for g, o in games.items():
+                    if aid in o['ids'] and cc not in ranks[g]:
+                        ranks[g][cc] = i
+        except Exception as e:
+            print(f'  구글플레이 {cc} skip: {e}')
+    for g, o in games.items():
+        got = []
+        for n, cc in enumerate(o['order']):
+            if cc not in ranks[g]:
+                continue
+            try:
+                content, ok = append_point(content, g, label, ranks[g][cc], note=f'구글플레이 {APPSTORE_CN[cc]} 게임 매출 {ranks[g][cc]}위', product=(None if n == 0 else n - 1))
+                if ok: got.append(f'{APPSTORE_CN[cc]} {ranks[g][cc]}위')
+            except Exception as e:
+                print(f'  {g} {cc} skip: {e}')
+        if got: changes.append(f'{g} {label}: ' + ', '.join(got))
+        else: print(f'  {g}: 오늘 200위 안 없음 또는 이미 기록됨')
+    return content
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'last'
     content = load()
@@ -493,6 +534,7 @@ def main():
         print('· 카지노 3사 (DART)...'); content = fetch_casinos(content, changes)
         print('· 클락슨 신조선가 (텔레그램 웹 미리보기)...'); content = fetch_clarksons_web(content, changes)
         print('· 게임 매출 순위 (애플 앱스토어)...'); content = fetch_appstore_ranks(content, changes)
+        print('· 게임 매출 순위 (구글플레이)...'); content = fetch_gplay_ranks(content, changes)
         if not changes:
             print('\n변경 없음 — 저장/커밋 불필요'); return
         content = bump_data_updated(content)

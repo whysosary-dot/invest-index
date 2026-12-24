@@ -409,7 +409,7 @@ body{background:var(--bg) !important;color:var(--text) !important;font-family:va
 // ║                                                                ║
 // ╚══════════════════════════════════════════════════════════════════╝
 
-const DATA_UPDATED = "2026-12-24";
+const DATA_UPDATED = "2026-12-25";
 // ─── 지표별 발표 주기·갱신 기록 (2026-12-24 추가) ───
 // IND_SCHEDULE: 다음 발표 예정일·지연 판정에 쓰는 규칙. type = daily(매일) · bday(평일) · weekly(dow 0=일) · monthly(day=발표일, lag=몇 달 전 데이터) · quarterly(분기보고서 기한)
 //   dates: 회사·기관이 공지한 확정 발표일(있으면 우선). approx:true = 발표일이 날마다 조금씩 달라 「예상」으로 표시.
@@ -447,7 +447,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"bd2_gp_rank": "2026-12-24", "bd2_ios_rank": "2026-12-24", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-23", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_ca_socket_ctr": "2026-12-24", "exp_cw_engine": "2026-12-24", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-24", "nikke_ios_rank": "2026-12-24", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-24", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20"};
+const IND_UPDATED = {"bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_ca_socket_ctr": "2026-12-24", "exp_cw_engine": "2026-12-24", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -960,7 +960,8 @@ const INDICATORS = [
         products: [
             { name: "홍콩", data: [
                 { label: "2026-12-24", value: 85, note: "앱스토어 홍콩 게임 매출 85위" },
-            ] },
+            { label: "2026-12-25", value: 86, note: "앱스토어 홍콩 게임 매출 86위" },
+        ] },
             { name: "한국", data: [
             ] },
             { name: "일본", data: [
@@ -988,18 +989,22 @@ const INDICATORS = [
         chartLines: ["홍콩", "한국", "일본", "미국"],
         data: [
             { label: "2026-12-24", value: 24, note: "구글플레이 대만 게임 매출 24위" },
+            { label: "2026-12-25", value: 32, note: "구글플레이 대만 게임 매출 32위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
             { name: "홍콩", data: [
                 { label: "2026-12-24", value: 12, note: "구글플레이 홍콩 게임 매출 12위" },
-            ] },
+            { label: "2026-12-25", value: 18, note: "구글플레이 홍콩 게임 매출 18위" },
+        ] },
             { name: "한국", data: [
                 { label: "2026-12-24", value: 80, note: "구글플레이 한국 게임 매출 80위" },
-            ] },
+            { label: "2026-12-25", value: 98, note: "구글플레이 한국 게임 매출 98위" },
+        ] },
             { name: "일본", data: [
                 { label: "2026-12-24", value: 74, note: "구글플레이 일본 게임 매출 74위" },
-            ] },
+            { label: "2026-12-25", value: 105, note: "구글플레이 일본 게임 매출 105위" },
+        ] },
             { name: "미국", data: [
             ] }
         ],
@@ -1023,12 +1028,14 @@ const INDICATORS = [
         chartLines: ["한국", "대만", "홍콩", "미국"],
         data: [
             { label: "2026-12-24", value: 40, note: "앱스토어 일본 게임 매출 40위" },
+            { label: "2026-12-25", value: 64, note: "앱스토어 일본 게임 매출 64위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
             { name: "한국", data: [
                 { label: "2026-12-24", value: 59, note: "앱스토어 한국 게임 매출 59위" },
-            ] },
+            { label: "2026-12-25", value: 72, note: "앱스토어 한국 게임 매출 72위" },
+        ] },
             { name: "대만", data: [
                 { label: "2026-12-24", value: 98, note: "앱스토어 대만 게임 매출 98위" },
             ] },
@@ -1058,21 +1065,26 @@ const INDICATORS = [
         chartLines: ["한국", "대만", "홍콩", "미국"],
         data: [
             { label: "2026-12-24", value: 29, note: "구글플레이 일본 게임 매출 29위" },
+            { label: "2026-12-25", value: 28, note: "구글플레이 일본 게임 매출 28위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
             { name: "한국", data: [
                 { label: "2026-12-24", value: 34, note: "구글플레이 한국 게임 매출 34위" },
-            ] },
+            { label: "2026-12-25", value: 34, note: "구글플레이 한국 게임 매출 34위" },
+        ] },
             { name: "대만", data: [
                 { label: "2026-12-24", value: 67, note: "구글플레이 대만 게임 매출 67위" },
-            ] },
+            { label: "2026-12-25", value: 74, note: "구글플레이 대만 게임 매출 74위" },
+        ] },
             { name: "홍콩", data: [
                 { label: "2026-12-24", value: 74, note: "구글플레이 홍콩 게임 매출 74위" },
-            ] },
+            { label: "2026-12-25", value: 76, note: "구글플레이 홍콩 게임 매출 76위" },
+        ] },
             { name: "미국", data: [
                 { label: "2026-12-24", value: 96, note: "구글플레이 미국 게임 매출 96위" },
-            ] }
+            { label: "2026-12-25", value: 101, note: "구글플레이 미국 게임 매출 101위" },
+        ] }
         ],
         tableHeaders: ["날짜", "일본 순위", "비고"],
         tableRow(d) {
@@ -1235,6 +1247,7 @@ const INDICATORS = [
             { label: "2026-12-21", value: 112579, note: "스팀 동접 스냅샷 (08:00 KST)" },
             { label: "2026-12-23", value: 200261, note: "스팀 동접 스냅샷 (05:00 KST)" },
             { label: "2026-12-24", value: 205841, note: "스팀 동접 스냅샷 (05:00 KST)" },
+            { label: "2026-12-25", value: 202735, note: "스팀 동접 스냅샷 (05:00 KST)" },
             // ↑ 새 데이터를 여기에 추가
         ],
         tableHeaders: ["월", "피크 동접", "전월비", "출처"],
@@ -2037,6 +2050,7 @@ const INDICATORS = [
             { label: "2026-12-18", value: 51.333, note: "DDR5 16Gb 4800/5600 Avg" },
             { label: "2026-12-22", value: 50.167, note: "DDR5 16Gb 4800/5600 Avg" },
             { label: "2026-12-23", value: 49.50, note: "DDR5 16Gb 4800/5600 Avg" },
+            { label: "2026-12-24", value: 49.167, note: "DDR5 16Gb 4800/5600 Avg" },
             // ↑ 새 데이터를 여기에 추가
         ],
         // 전체 품목 스냅샷 — 상세 테이블용
@@ -2172,6 +2186,7 @@ const INDICATORS = [
             { label: "2026-12-18", value: 51.333, note: "Session Avg" },
             { label: "2026-12-22", value: 50.167, note: "Session Avg" },
             { label: "2026-12-23", value: 49.50, note: "Session Avg" },
+            { label: "2026-12-24", value: 49.167, note: "Session Avg" },
         ]
             },
             {
@@ -2324,6 +2339,7 @@ const INDICATORS = [
             { label: "2026-12-18", value: 30.15, note: "Session Avg" },
             { label: "2026-12-22", value: 30.00, note: "Session Avg" },
             { label: "2026-12-23", value: 29.90, note: "Session Avg" },
+            { label: "2026-12-24", value: 29.75, note: "Session Avg" },
         ]
             },
             {
@@ -2474,6 +2490,7 @@ const INDICATORS = [
             { label: "2026-12-18", value: 67.00, note: "Session Avg" },
             { label: "2026-12-22", value: 66.00, note: "Session Avg" },
             { label: "2026-12-23", value: 65.50, note: "Session Avg" },
+            { label: "2026-12-24", value: 64.875, note: "Session Avg" },
         ]
             },
             {
@@ -2624,6 +2641,7 @@ const INDICATORS = [
             { label: "2026-12-18", value: 10.50, note: "Session Avg" },
             { label: "2026-12-22", value: 10.313, note: "Session Avg" },
             { label: "2026-12-23", value: 10.20, note: "Session Avg" },
+            { label: "2026-12-24", value: 10.10, note: "Session Avg" },
         ]
             },
             {
@@ -2774,6 +2792,7 @@ const INDICATORS = [
             { label: "2026-12-18", value: 39.00, note: "Session Avg" },
             { label: "2026-12-22", value: 38.56, note: "Session Avg" },
             { label: "2026-12-23", value: 38.30, note: "Session Avg" },
+            { label: "2026-12-24", value: 38.10, note: "Session Avg" },
         ]
             },
             {
@@ -2924,6 +2943,7 @@ const INDICATORS = [
             { label: "2026-12-18", value: 4.46, note: "Session Avg" },
             { label: "2026-12-22", value: 4.34, note: "Session Avg" },
             { label: "2026-12-23", value: 4.28, note: "Session Avg" },
+            { label: "2026-12-24", value: 4.236, note: "Session Avg" },
         ]
             },
             {
@@ -3071,6 +3091,7 @@ const INDICATORS = [
             { label: "2026-12-18", value: 13.849, note: "Session Avg" },
             { label: "2026-12-22", value: 13.849, note: "Session Avg" },
             { label: "2026-12-23", value: 13.849, note: "Session Avg" },
+            { label: "2026-12-24", value: 13.849, note: "Session Avg" },
         ]
             },
         ],

@@ -434,10 +434,12 @@ const IND_SCHEDULE = {
   "dk_amz_bought": {type:"daily", text:"아마존 '지난달 구매' — 매일 스냅샷"},
   "kb_amz_count": {type:"daily", text:"아마존 Best Sellers — 매일 스냅샷"},
   "kb_amz_brand": {type:"daily", text:"아마존 Best Sellers — 매일 스냅샷"},
-  "kb_amz_watch": {type:"daily", text:"아마존 Best Sellers — 매일 스냅샷"}
+  "kb_amz_watch": {type:"daily", text:"아마존 Best Sellers — 매일 스냅샷"},
+  "bd2_ios_rank": {type:"daily", noStale:true, text:"애플 앱스토어 게임 매출 순위 — 매일 스냅샷 (100위 밖인 날은 점 없음)"},
+  "nikke_ios_rank": {type:"daily", noStale:true, text:"애플 앱스토어 게임 매출 순위 — 매일 스냅샷 (100위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-23", "enki_chat_daily": "2026-12-24", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-24"};
+const IND_UPDATED = {"bd2_ios_rank": "2026-12-24", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-23", "enki_chat_daily": "2026-12-24", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "nikke_ios_rank": "2026-12-24", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-24"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -449,6 +451,7 @@ const INDICATORS = [
     {
         id: "clarksons_newbuild",
         name: "클락슨 신조선가 지수",
+        company: "한화엔진",
         unit: "pt",
         type: "manual",
         category: "조선·해운",
@@ -513,6 +516,74 @@ const INDICATORS = [
                 { v: wow !== null ? fmtPct(wow) : "–", align: "right", color: pctColor(wow) },
                 { v: d.note || '–' },
             ];
+        }
+    },
+    {
+        id: "bd2_ios_rank",
+        name: "브라운더스트2 앱스토어 게임 매출 순위",
+        mainName: "대만",
+        company: "네오위즈",
+        unit: "위",
+        type: "manual",
+        category: "게임",
+        source: "Apple App Store 게임 매출 순위(국가별 TOP100) · 매일 1회 스냅샷",
+        color: "#0f766e",
+        reverseY: true,
+        desc: "애플 앱스토어 게임 매출 순위입니다(낮을수록 좋음). 결제액이 아니라 순위이고, 국가별 100위 안에 든 날만 점이 찍힙니다 — 100위 밖인 날은 비어 있습니다. 구글플레이는 포함하지 않습니다. 2026-12-24부터 수집.",
+        chartLines: ["홍콩", "한국", "일본", "미국"],
+        data: [
+            { label: "2026-12-24", value: 97, note: "앱스토어 대만 게임 매출 97위" },
+            // ↑ 새 데이터를 여기에 추가 (매일 자동)
+        ],
+        products: [
+            { name: "홍콩", data: [
+                { label: "2026-12-24", value: 85, note: "앱스토어 홍콩 게임 매출 85위" },
+            ] },
+            { name: "한국", data: [
+            ] },
+            { name: "일본", data: [
+            ] },
+            { name: "미국", data: [
+            ] }
+        ],
+        tableHeaders: ["날짜", "대만 순위", "비고"],
+        tableRow(d) {
+            return [d.label, { v: d.value + "위", align: "right" }, { v: d.note || '–' }];
+        }
+    },
+    {
+        id: "nikke_ios_rank",
+        name: "승리의 여신: 니케 앱스토어 게임 매출 순위",
+        mainName: "일본",
+        company: "시프트업",
+        unit: "위",
+        type: "manual",
+        category: "게임",
+        source: "Apple App Store 게임 매출 순위(국가별 TOP100) · 매일 1회 스냅샷",
+        color: "#be123c",
+        reverseY: true,
+        desc: "애플 앱스토어 게임 매출 순위입니다(낮을수록 좋음). 결제액이 아니라 순위이고, 국가별 100위 안에 든 날만 점이 찍힙니다 — 100위 밖인 날은 비어 있습니다. 구글플레이는 포함하지 않습니다. 2026-12-24부터 수집.",
+        chartLines: ["한국", "대만", "홍콩", "미국"],
+        data: [
+            { label: "2026-12-24", value: 40, note: "앱스토어 일본 게임 매출 40위" },
+            // ↑ 새 데이터를 여기에 추가 (매일 자동)
+        ],
+        products: [
+            { name: "한국", data: [
+                { label: "2026-12-24", value: 59, note: "앱스토어 한국 게임 매출 59위" },
+            ] },
+            { name: "대만", data: [
+                { label: "2026-12-24", value: 98, note: "앱스토어 대만 게임 매출 98위" },
+            ] },
+            { name: "홍콩", data: [
+                { label: "2026-12-24", value: 76, note: "앱스토어 홍콩 게임 매출 76위" },
+            ] },
+            { name: "미국", data: [
+            ] }
+        ],
+        tableHeaders: ["날짜", "일본 순위", "비고"],
+        tableRow(d) {
+            return [d.label, { v: d.value + "위", align: "right" }, { v: d.note || '–' }];
         }
     }
 ];
@@ -675,7 +746,7 @@ function indSchedInfo(ind,lastLabel){
     cands.sort((a,b)=>a[0]-b[0]); const past=cands.filter(c=>c[0]<=t); const fut=cands.filter(c=>c[0]>t);
     expected=past.length?past[past.length-1][1]:null; next=fut.length?fut[0][0]:null; approx=false; }
   let stale=false;
-  if(expected && lastLabel){ const L=String(lastLabel); const cmp=(sc.type==="monthly"||sc.type==="quarterly")? L.slice(0,7) : L.slice(0,10); stale = /^\d{4}-\d{2}/.test(L) && cmp < expected; }
+  if(expected && lastLabel){ const L=String(lastLabel); const cmp=(sc.type==="monthly"||sc.type==="quarterly")? L.slice(0,7) : L.slice(0,10); stale = !sc.noStale && /^\d{4}-\d{2}/.test(L) && cmp < expected; }
   return {next: next? _ymd(next):null, approx, stale, expected, text: sc.text};
 }
 function _md(s){ if(!s) return "—"; const p=String(s).split("-"); return p.length>=3? (+p[1])+"/"+(+p[2]) : s; }

@@ -414,7 +414,6 @@ const DATA_UPDATED = "2026-12-25";
 // IND_SCHEDULE: 다음 발표 예정일·지연 판정에 쓰는 규칙. type = daily(매일) · bday(평일) · weekly(dow 0=일) · monthly(day=발표일, lag=몇 달 전 데이터) · quarterly(분기보고서 기한)
 //   dates: 회사·기관이 공지한 확정 발표일(있으면 우선). approx:true = 발표일이 날마다 조금씩 달라 「예상」으로 표시.
 const IND_SCHEDULE = {
-  "rblx_ccu_conc": {type:"daily", text:"로블록스 탐색 차트 — 매일 08:47 스냅샷 (미국 동부 저녁 시간대)"},
   "rblx_ccu_top": {type:"daily", text:"로블록스 탐색 차트 — 매일 08:47 스냅샷 (미국 동부 저녁 시간대)"},
   "lop_steam_rank": {type:"daily", noStale:true, text:"Steam 스토어 최고 판매 순위 — 매일 스냅샷 (1000위 밖인 날은 점 없음)"},
   "kto_inbound": {type:"monthly", day:28, lag:1, approx:true, text:"한국관광 데이터랩 — 전월 방한 외래관광객 통계가 다음 달 하순에 반영"},
@@ -453,7 +452,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "cw_mt_export": "2026-12-25", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dn_backlog": "2026-12-25", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-26", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "rblx_ccu_conc": "2026-12-26", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "usmto": "2026-12-25"};
+const IND_UPDATED = {"bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "cw_mt_export": "2026-12-25", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dn_backlog": "2026-12-25", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-26", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "usmto": "2026-12-25"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -1619,31 +1618,6 @@ const INDICATORS = [
         products: [
             { name: "상위 10개 합계", data: [
             { label: "2026-12-26", value: 8250077 },
-        ] }
-        ]
-    },
-    {
-        id: "rblx_ccu_conc",
-        name: "로블록스 접속자 쏠림 (상위 게임 비중)",
-        mainName: "1위 게임 비중",
-        company: "로블록스",
-        unit: "%",
-        type: "manual",
-        category: "게임",
-        source: "로블록스 탐색 차트 「Top Playing Now」 게임별 접속자 · 매일 1회 스냅샷 · 비중은 Claude 계산",
-        color: "#d3273e",
-        desc: "상위 약 100개 게임 접속자 합계에서 1위·상위 3개·상위 10개 게임이 차지하는 비중입니다(Claude 계산). 분모가 플랫폼 전체가 아니라 상위 약 100개 합계라 실제 플랫폼 내 비중보다 높게 나옵니다. 비중이 높을수록 한두 게임에 의존한다는 뜻입니다. 2026-12-26부터 수집.",
-        chartLines: ["상위 3개 비중", "상위 10개 비중"],
-        data: [
-            { label: "2026-12-26", value: 34.8, note: "1위 Steal An Egg 4,206,368명 / 합계 12,090,375명" },
-            // ↑ 새 데이터를 여기에 추가 (매일 자동)
-        ],
-        products: [
-            { name: "상위 3개 비중", data: [
-            { label: "2026-12-26", value: 53.3 },
-        ] },
-            { name: "상위 10개 비중", data: [
-            { label: "2026-12-26", value: 68.2 },
         ] }
         ]
     },

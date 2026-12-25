@@ -414,7 +414,6 @@ const DATA_UPDATED = "2026-12-25";
 // IND_SCHEDULE: 다음 발표 예정일·지연 판정에 쓰는 규칙. type = daily(매일) · bday(평일) · weekly(dow 0=일) · monthly(day=발표일, lag=몇 달 전 데이터) · quarterly(분기보고서 기한)
 //   dates: 회사·기관이 공지한 확정 발표일(있으면 우선). approx:true = 발표일이 날마다 조금씩 달라 「예상」으로 표시.
 const IND_SCHEDULE = {
-  "dn_vms_backlog": {type:"quarterly", text:"DN오토모티브 분기 IR자료 (3월·5월·8월·11월 중하순) — 수동 갱신"},
   "dn_backlog": {type:"quarterly", text:"DN오토모티브 분기 IR자료 (3월·5월·8월·11월 중하순) — 수동 갱신"},
   "cw_mt_export": {type:"monthly", day:15, lag:1, approx:true, text:"관세청 무역통계 지역별 실적 — 매월 15일경 전월 확정치"},
   "lmt_space_backlog": {type:"quarterly", lagDays:22, approx:true, text:"록히드마틴 분기 실적발표 분기말 후 약 3주 — 부문별 잔고 표"},
@@ -453,7 +452,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"ba_backlog": "2026-12-25", "bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "cw_mt_export": "2026-12-25", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dn_backlog": "2026-12-25", "dn_vms_backlog": "2026-12-25", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "lmt_space_backlog": "2026-12-25", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "rklb_rpo": "2026-12-25", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "spcx_rpo": "2026-12-25"};
+const IND_UPDATED = {"ba_backlog": "2026-12-25", "bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "cw_mt_export": "2026-12-25", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dn_backlog": "2026-12-25", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "lmt_space_backlog": "2026-12-25", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "rklb_rpo": "2026-12-25", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "spcx_rpo": "2026-12-25"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -1471,35 +1470,6 @@ const INDICATORS = [
             ] }
         ],
         tableHeaders: ["기준", "수주잔고 · Heller 제외 (억원)", "직전 대비", "출처"],
-        tableRow(d, i, arr) {
-            const prev = i > 0 ? arr[i - 1] : null;
-            const ch = prev && prev.value ? ((d.value - prev.value) / prev.value * 100).toFixed(1) : null;
-            return [d.label, { v: d.value.toLocaleString(), align: "right" }, { v: ch !== null ? fmtPct(ch) : "–", align: "right", color: pctColor(ch) },
-                { v: d.src ? `<a href="${d.src}" target="_blank" style="color:var(--accent-blue);text-decoration:none">${d.note || '링크'}</a>` : (d.note || '–'), isHtml: true }];
-        }
-    },
-    {
-        id: "dn_vms_backlog",
-        name: "DN오토모티브 방진(VMS) 수주잔고",
-        company: "DN오토모티브",
-        unit: "백만달러",
-        type: "manual",
-        category: "기계 · 수주",
-        source: "DN오토모티브 IR자료(2026년 제4회, 2026-11-17) 「VMS 신규 수주 및 수주 잔고 추이」 — 5년 양산 기준으로 양산 후 매출 인식 예상 금액이며 실제 OEM 판매량에 따라 달라질 수 있음(회사 주석). 2024년까지는 연말, 2025년부터 분기 말(2025년 2분기 말은 자료에서 값을 확정하지 못해 비움). 신규수주(백만달러): 2021년 731 · 2022년 1,701 · 2023년 769 · 2024년 861 · 2025년 359 · 2026년 1~9월 444(전년 동기 333)",
-        color: "#2563eb",
-        data: [
-            { label: "2021-12", value: 4519, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2021년 말" },
-            { label: "2022-12", value: 5557, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2022년 말" },
-            { label: "2023-12", value: 5645, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2023년 말" },
-            { label: "2024-12", value: 5847, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2024년 말" },
-            { label: "2025-03", value: 5819, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2025년 1분기 말" },
-            { label: "2025-09", value: 5725, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2025년 3분기 말" },
-            { label: "2025-12", value: 5548, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2025년 말" },
-            { label: "2026-03", value: 5540, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2026년 1분기 말" },
-            { label: "2026-06", value: 5583, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2026년 2분기 말" },
-            { label: "2026-09", value: 5491, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2026년 3분기 말" },
-        ],
-        tableHeaders: ["기준", "수주잔고 (백만달러)", "직전 대비", "출처"],
         tableRow(d, i, arr) {
             const prev = i > 0 ? arr[i - 1] : null;
             const ch = prev && prev.value ? ((d.value - prev.value) / prev.value * 100).toFixed(1) : null;

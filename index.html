@@ -414,6 +414,7 @@ const DATA_UPDATED = "2026-12-25";
 // IND_SCHEDULE: 다음 발표 예정일·지연 판정에 쓰는 규칙. type = daily(매일) · bday(평일) · weekly(dow 0=일) · monthly(day=발표일, lag=몇 달 전 데이터) · quarterly(분기보고서 기한)
 //   dates: 회사·기관이 공지한 확정 발표일(있으면 우선). approx:true = 발표일이 날마다 조금씩 달라 「예상」으로 표시.
 const IND_SCHEDULE = {
+  "lop_steam_rank": {type:"daily", noStale:true, text:"Steam 스토어 최고 판매 순위 — 매일 스냅샷 (1000위 밖인 날은 점 없음)"},
   "jeju_foreign": {type:"daily", text:"제주관광협회 일별통계 — 전날 분이 매일 오전 게시 · 매일 11시대 자동 반영"},
   "kto_inbound": {type:"monthly", day:28, lag:1, approx:true, text:"한국관광 데이터랩 — 전월 방한 외래관광객 통계가 다음 달 하순에 반영"},
   "dn_backlog": {type:"quarterly", text:"DN오토모티브 분기 IR자료 (3월·5월·8월·11월 중하순) — 3·5·8·11월 25일 자동 확인"},
@@ -451,7 +452,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "cw_mt_export": "2026-12-25", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dn_backlog": "2026-12-25", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jeju_foreign": "2026-12-26", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "usmto": "2026-12-25"};
+const IND_UPDATED = {"bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "cw_mt_export": "2026-12-25", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dn_backlog": "2026-12-25", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jeju_foreign": "2026-12-26", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-26", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "usmto": "2026-12-25"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -2378,6 +2379,38 @@ const INDICATORS = [
             const wow = prev ? ((d.value - prev.value) / prev.value * 100).toFixed(2) : null;
             return [d.label, { v: d.value.toFixed(2), align: "right" }, { v: wow !== null ? fmtPct(wow) : "–", align: "right", color: pctColor(wow) }, { v: d.note || '–' }];
         }
+    },
+    {
+        id: "lop_steam_rank",
+        name: "P의 거짓 스팀 최고 판매 순위",
+        mainName: "글로벌",
+        company: "네오위즈",
+        unit: "위",
+        type: "manual",
+        category: "게임",
+        source: "Steam 스토어 「최고 판매」 목록(게임만) · 매일 1회 스냅샷",
+        color: "#0f766e",
+        reverseY: true,
+        desc: "스팀 스토어 최고 판매 목록에서 P의 거짓(Lies of P, 앱 1627720) 본편이 몇 번째인지 센 순위입니다(낮을수록 좋음). 매출액이 아니라 순위이고, 게임만 세며 묶음상품은 빠집니다. 「글로벌」은 스팀 전체 최고 판매, 나라별 선은 그 나라 스토어의 최고 판매 목록입니다. 1000위 밖인 날은 점이 비어 있습니다. 할인 행사 때 크게 움직입니다. DLC(서곡)는 별도 상품이라 포함하지 않습니다. 2026-12-26부터 수집.",
+        chartLines: ["한국", "미국", "일본", "중국"],
+        data: [
+            { label: "2026-12-26", value: 154, note: "스팀 글로벌 최고 판매 154위" },
+            // ↑ 새 데이터를 여기에 추가 (매일 자동)
+        ],
+        products: [
+            { name: "한국", data: [
+            { label: "2026-12-26", value: 132, note: "스팀 한국 최고 판매 132위" },
+        ] },
+            { name: "미국", data: [
+            { label: "2026-12-26", value: 115, note: "스팀 미국 최고 판매 115위" },
+        ] },
+            { name: "일본", data: [
+            { label: "2026-12-26", value: 280, note: "스팀 일본 최고 판매 280위" },
+        ] },
+            { name: "중국", data: [
+            { label: "2026-12-26", value: 297, note: "스팀 중국 최고 판매 297위" },
+        ] }
+        ]
     },
     {
         id: "bd2_ios_rank",

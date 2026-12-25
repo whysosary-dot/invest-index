@@ -540,6 +540,33 @@ def fetch_ship_prices(content, changes):
     if not n: print('  선종별 신조선가: 새 주간 값 없음')
     return content
 
+def fetch_kto_inbound(content, changes):
+    """방한 외래관광객 월 통계 (한국관광 데이터랩 국가별 방한현황) — 전체 + 중국·일본·대만·미국(products 0~3)"""
+    import urllib.request, urllib.parse
+    if not indicator_span(content, 'kto_inbound'):
+        return content
+    def q(nat):
+        d = dict(qid='NAT_07_01_001', BASE_YM1='202401', BASE_YM2='203012', NAT_CD=nat, natCd=nat, srchAreaDate='1')
+        if not nat:
+            d['ALL_YN'] = 'Y'
+        r = urllib.request.Request('https://datalab.visitkorea.or.kr/visualize/getTempleteData.do', data=urllib.parse.urlencode(d).encode(),
+            headers={'User-Agent': UA['User-Agent'], 'X-Requested-With': 'XMLHttpRequest', 'Referer': 'https://datalab.visitkorea.or.kr/datalab/portal/nat/getForTourDashForm.do'})
+        return {x['BASE_DATE'][:4] + '-' + x['BASE_DATE'][4:6]: int(x['PSON_NUM']) for x in json.loads(urllib.request.urlopen(r, timeout=40).read())['list'] if x.get('PSON_NUM')}
+    try:
+        series = [(None, q(''))] + [(k, q(n)) for k, n in enumerate(('CN', 'JP', 'TW', 'US'))]
+        base = series[0][1]
+        for prod, d in series:
+            last = last_label(content, 'kto_inbound', prod) or ''
+            for m in sorted(d):
+                # 전체와 4개국이 모두 올라온 달만 반영 (일부만 먼저 올라오는 경우 대비)
+                if m > last and all(m in s for _, s in series) and d[m] > 0 and base[m] >= d[m]:
+                    content, ok = append_point(content, 'kto_inbound', m, d[m], product=prod)
+                    if ok and prod is None:
+                        changes.append(f'kto_inbound {m} = {d[m]:,}')
+    except Exception as e:
+        print(f'  kto_inbound skip: {e}')
+    return content
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'last'
     content = load()
@@ -579,6 +606,7 @@ def main():
         print('· JMTBA (Trading Economics)...'); content = fetch_jmtba(content, changes)
         print('· Palm Pals (Google Trends)...'); content = fetch_palm_pals(content, changes)
         print('· 카지노 3사 (DART)...'); content = fetch_casinos(content, changes)
+        print('· 방한 외래관광객 (한국관광 데이터랩)...'); content = fetch_kto_inbound(content, changes)
         print('· 클락슨 신조선가 (텔레그램 웹 미리보기)...'); content = fetch_clarksons_web(content, changes)
         print('· 선종별 신조선가 (텔레그램 웹 미리보기)...'); content = fetch_ship_prices(content, changes)
         print('· 게임 매출 순위 (애플 앱스토어)...'); content = fetch_appstore_ranks(content, changes)

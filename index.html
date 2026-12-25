@@ -414,8 +414,8 @@ const DATA_UPDATED = "2026-12-25";
 // IND_SCHEDULE: 다음 발표 예정일·지연 판정에 쓰는 규칙. type = daily(매일) · bday(평일) · weekly(dow 0=일) · monthly(day=발표일, lag=몇 달 전 데이터) · quarterly(분기보고서 기한)
 //   dates: 회사·기관이 공지한 확정 발표일(있으면 우선). approx:true = 발표일이 날마다 조금씩 달라 「예상」으로 표시.
 const IND_SCHEDULE = {
-  "dn_adv": {type:"quarterly", text:"DN오토모티브 분기·반기·사업보고서 (기한 5/15 · 8/14 · 11/14 · 3/31) — 수동 갱신"},
-  "dn_backlog": {type:"quarterly", noStale:true, text:"디엔솔루션즈 수주잔고 — 상장 철회(2025-04) 이후 미공시. 새 공시가 나올 때만 수동 갱신"},
+  "dn_vms_backlog": {type:"quarterly", text:"DN오토모티브 분기 IR자료 (3월·5월·8월·11월 중하순) — 수동 갱신"},
+  "dn_backlog": {type:"quarterly", text:"DN오토모티브 분기 IR자료 (3월·5월·8월·11월 중하순) — 수동 갱신"},
   "cw_mt_export": {type:"monthly", day:15, lag:1, approx:true, text:"관세청 무역통계 지역별 실적 — 매월 15일경 전월 확정치"},
   "lmt_space_backlog": {type:"quarterly", lagDays:22, approx:true, text:"록히드마틴 분기 실적발표 분기말 후 약 3주 — 부문별 잔고 표"},
   "ba_backlog": {type:"quarterly", lagDays:27, approx:true, text:"분기 실적발표 분기말 후 약 4주(1월·4월·7월·10월 말), 10-Q는 그 직후"},
@@ -453,7 +453,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"ba_backlog": "2026-12-25", "bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "cw_mt_export": "2026-12-25", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dn_adv": "2026-12-25", "dn_backlog": "2026-12-25", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "lmt_space_backlog": "2026-12-25", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "rklb_rpo": "2026-12-25", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "spcx_rpo": "2026-12-25"};
+const IND_UPDATED = {"ba_backlog": "2026-12-25", "bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "cw_mt_export": "2026-12-25", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dn_backlog": "2026-12-25", "dn_vms_backlog": "2026-12-25", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "lmt_space_backlog": "2026-12-25", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "rklb_rpo": "2026-12-25", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "spcx_rpo": "2026-12-25"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -1440,22 +1440,30 @@ const INDICATORS = [
     },
     {
         id: "dn_backlog",
-        name: "디엔솔루션즈 수주잔고",
+        name: "DN오토모티브 공작기계 수주잔고",
+        mainName: "수주잔고 (Heller 제외)",
         company: "DN오토모티브",
         unit: "억원",
         type: "manual",
         category: "기계 · 수주",
-        source: "디엔솔루션즈 투자설명서(2025-04-25) — 연결 기준 수주잔고. 2022~2024년은 연말, 2025년 1~3월은 월말(감사받지 않음)이라 점 간격이 다름. 2025년 4월 상장 철회 이후 수주잔고는 공시되지 않아 이후 값 없음. DN오토모티브 사업보고서 「수주현황」은 서술만 있고 금액 미공시",
+        source: "DN오토모티브 IR자료(2026년 제4회, 2026-11-17) 「MTB 신규 수주 및 수주 잔고 추이」 — 연말과 3분기 말 값이라 점 간격이 다름. 2026년 3분기 말은 Heller 제외 11,714 · Heller 포함 16,267. 신규수주(억원): 2022년 21,520 · 2023년 20,004 · 2024년 21,331 · 2025년 23,155 · 2026년 1~9월 22,291(Heller 제외, 전년 동기 17,574) · Heller 포함 28,205. 2024년 말 값은 디엔솔루션즈 투자설명서(7,498)와 29억 차이 — IR 값 사용",
         color: "#b45309",
+        chartLines: ["수주잔고 (Heller 포함)"],
         data: [
-            { label: "2022-12", value: 8270, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250425000808", note: "2022년 말" },
-            { label: "2023-12", value: 7181, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250425000808", note: "2023년 말" },
-            { label: "2024-12", value: 7498, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250425000808", note: "2024년 말" },
-            { label: "2025-01", value: 7806, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250425000808", note: "2025년 1월 말 · 감사받지 않음" },
-            { label: "2025-02", value: 8108, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250425000808", note: "2025년 2월 말 · 감사받지 않음" },
-            { label: "2025-03", value: 8287, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250425000808", note: "2025년 3월 말 · 감사받지 않음" },
+            { label: "2022-12", value: 8270, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2022년 말" },
+            { label: "2023-12", value: 7181, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2023년 말" },
+            { label: "2024-12", value: 7469, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2024년 말" },
+            { label: "2025-09", value: 8986, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2025년 3분기 말" },
+            { label: "2025-12", value: 8562, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2025년 말" },
+            { label: "2026-09", value: 11714, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2026년 3분기 말 · Heller 제외" },
         ],
-        tableHeaders: ["기준", "수주잔고 (억원)", "직전 대비", "출처"],
+        products: [
+            { name: "수주잔고 (Heller 포함)", data: [
+                { label: "2025-12", value: 8562 },
+                { label: "2026-09", value: 16267 },
+            ] }
+        ],
+        tableHeaders: ["기준", "수주잔고 · Heller 제외 (억원)", "직전 대비", "출처"],
         tableRow(d, i, arr) {
             const prev = i > 0 ? arr[i - 1] : null;
             const ch = prev && prev.value ? ((d.value - prev.value) / prev.value * 100).toFixed(1) : null;
@@ -1464,36 +1472,24 @@ const INDICATORS = [
         }
     },
     {
-        id: "dn_adv",
-        name: "DN오토모티브 선수금 (연결, 분기말)",
+        id: "dn_vms_backlog",
+        name: "DN오토모티브 방진(VMS) 수주잔고",
         company: "DN오토모티브",
-        unit: "억원",
+        unit: "백만달러",
         type: "manual",
         category: "기계 · 수주",
-        source: "DN오토모티브 분기·반기·사업보고서 연결 주석 — 고객에게 미리 받은 돈(선수금·계약부채). 수주잔고가 공시되지 않아 대신 보는 값이며 수주잔고 자체가 아님. ⚠ 2026년 1분기부터 독일 Heller 연결 편입으로 급증 — 그 전후는 같은 기준으로 비교할 수 없음. 2024-09 까지는 「선수금」, 2024-12 부터는 「계약부채」 표기(차이 미미)",
-        color: "#7c3aed",
+        source: "DN오토모티브 IR자료(2026년 제4회, 2026-11-17) 「VMS 신규 수주 및 수주 잔고 추이」 — 5년 양산 기준으로 양산 후 매출 인식 예상 금액이며 실제 OEM 판매량에 따라 달라질 수 있음(회사 주석). 연말과 3분기 말 값. 신규수주(백만달러): 2021년 731 · 2022년 1,701 · 2023년 769 · 2024년 861 · 2025년 359 · 2026년 1~9월 444(전년 동기 333)",
+        color: "#2563eb",
         data: [
-            { label: "2022-03", value: 851.7, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220516002359", note: "선수금" },
-            { label: "2022-06", value: 974.2, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220816001082", note: "선수금" },
-            { label: "2022-09", value: 828.9, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20221114000565", note: "선수금" },
-            { label: "2022-12", value: 680.2, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230322001200", note: "선수금" },
-            { label: "2023-03", value: 652.2, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230512000618", note: "선수금" },
-            { label: "2023-06", value: 719.3, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230814001539", note: "선수금" },
-            { label: "2023-09", value: 773.7, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231114001209", note: "선수금" },
-            { label: "2023-12", value: 691.6, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240315000015", note: "선수금" },
-            { label: "2024-03", value: 704.9, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240516000951", note: "선수금" },
-            { label: "2024-06", value: 731.8, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814002729", note: "선수금" },
-            { label: "2024-09", value: 772.2, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114000613", note: "선수금" },
-            { label: "2024-12", value: 666.6, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313001452", note: "계약부채" },
-            { label: "2025-03", value: 711.8, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515001276", note: "계약부채" },
-            { label: "2025-06", value: 718.7, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814002414", note: "계약부채" },
-            { label: "2025-09", value: 947.3, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114000659", note: "계약부채" },
-            { label: "2025-12", value: 972.3, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001285", note: "계약부채" },
-            { label: "2026-03", value: 2310.4, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515001634", note: "계약부채 · Heller 연결 편입" },
-            { label: "2026-06", value: 2036.2, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814001265", note: "선수금 · Heller 포함" },
-            { label: "2026-09", value: 2365.7, src: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000242", note: "선수금 · Heller 포함" },
+            { label: "2021-12", value: 4519, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2021년 말" },
+            { label: "2022-12", value: 5557, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2022년 말" },
+            { label: "2023-12", value: 5645, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2023년 말" },
+            { label: "2024-12", value: 5847, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2024년 말" },
+            { label: "2025-09", value: 5725, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2025년 3분기 말" },
+            { label: "2025-12", value: 5548, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2025년 말" },
+            { label: "2026-09", value: 5491, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2026년 3분기 말" },
         ],
-        tableHeaders: ["기준", "선수금 (억원)", "직전 대비", "출처"],
+        tableHeaders: ["기준", "수주잔고 (백만달러)", "직전 대비", "출처"],
         tableRow(d, i, arr) {
             const prev = i > 0 ? arr[i - 1] : null;
             const ch = prev && prev.value ? ((d.value - prev.value) / prev.value * 100).toFixed(1) : null;

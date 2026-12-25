@@ -417,7 +417,6 @@ const IND_SCHEDULE = {
   "rblx_ccu_top": {type:"daily", text:"로블록스 탐색 차트 — 매일 08:47 스냅샷 (미국 동부 저녁 시간대)"},
   "lop_steam_rank": {type:"daily", noStale:true, text:"Steam 스토어 최고 판매 순위 — 매일 스냅샷 (1000위 밖인 날은 점 없음)"},
   "kto_inbound": {type:"monthly", day:28, lag:1, approx:true, text:"한국관광 데이터랩 — 전월 방한 외래관광객 통계가 다음 달 하순에 반영"},
-  "dn_backlog": {type:"quarterly", text:"DN오토모티브 분기 IR자료 (3월·5월·8월·11월 중하순) — 3·5·8·11월 25일 자동 확인"},
   "usmto": {type:"monthly", day:14, lag:2, approx:true, text:"AMT USMTO 보도자료 — 매월 둘째 주 월요일 무렵 전전월분"},
   "exp_cw_engine": {type:"monthly", day:15, lag:1, approx:true, text:"관세청 무역통계 지역별 실적 — 매월 15일경 전월 확정치"},
   "exp_ca_socket": {type:"monthly", day:15, lag:1, approx:true, text:"관세청 무역통계 지역별 실적 — 매월 15일경 전월 확정치"},
@@ -451,7 +450,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dn_backlog": "2026-12-25", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-26", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "usmto": "2026-12-25"};
+const IND_UPDATED = {"bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-26", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "usmto": "2026-12-25"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -2142,46 +2141,6 @@ const INDICATORS = [
                 { v: yoy !== null ? fmtPct(yoy) : "–", align: "right", color: pctColor(yoy) },
                 { v: `<a href="${d.src}" target="_blank" style="color:var(--accent-blue);text-decoration:none">${d.note}</a>`, isHtml: true },
             ];
-        }
-    },
-    {
-        id: "dn_backlog",
-        name: "DN오토모티브 공작기계 수주잔고",
-        mainName: "수주잔고 (Heller 제외)",
-        company: "DN오토모티브",
-        unit: "억원",
-        type: "manual",
-        category: "기계 · 수주",
-        source: "DN오토모티브 IR자료(2026년 제4회, 2026-11-17) 「MTB 신규 수주 및 수주 잔고 추이」와 2026년 제1~3회 IR자료 — 2024년까지는 연말, 2025년부터 분기 말(점 간격이 다름). 2026년 1분기 말 Heller 포함 값은 회사가 11,305 → 14,042로 정정한 값. 2026년 3분기 말은 Heller 제외 11,714 · Heller 포함 16,267. 신규수주(억원): 2022년 21,520 · 2023년 20,004 · 2024년 21,331 · 2025년 23,155 · 2026년 1~9월 22,291(Heller 제외, 전년 동기 17,574) · Heller 포함 28,205. 2024년 말 값은 디엔솔루션즈 투자설명서(7,498)와 29억 차이 — IR 값 사용",
-        color: "#b45309",
-        chartLines: ["수주잔고 (Heller 포함)"],
-        data: [
-            { label: "2021-12", value: 8411, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2021년 말" },
-            { label: "2022-12", value: 8270, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2022년 말" },
-            { label: "2023-12", value: 7181, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2023년 말" },
-            { label: "2024-12", value: 7469, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2024년 말" },
-            { label: "2025-03", value: 8287, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2025년 1분기 말" },
-            { label: "2025-06", value: 8768, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2025년 2분기 말" },
-            { label: "2025-09", value: 8986, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2025년 3분기 말" },
-            { label: "2025-12", value: 8562, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2025년 말" },
-            { label: "2026-03", value: 9925, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2026년 1분기 말 · Heller 제외" },
-            { label: "2026-06", value: 11261, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2026년 2분기 말 · Heller 제외" },
-            { label: "2026-09", value: 11714, src: "https://www.dnautomotive.com/en/sub/investment/data.asp", note: "2026년 3분기 말 · Heller 제외" },
-        ],
-        products: [
-            { name: "수주잔고 (Heller 포함)", data: [
-                { label: "2025-12", value: 8562 },
-                { label: "2026-03", value: 14042 },
-                { label: "2026-06", value: 15673 },
-                { label: "2026-09", value: 16267 },
-            ] }
-        ],
-        tableHeaders: ["기준", "수주잔고 · Heller 제외 (억원)", "직전 대비", "출처"],
-        tableRow(d, i, arr) {
-            const prev = i > 0 ? arr[i - 1] : null;
-            const ch = prev && prev.value ? ((d.value - prev.value) / prev.value * 100).toFixed(1) : null;
-            return [d.label, { v: d.value.toLocaleString(), align: "right" }, { v: ch !== null ? fmtPct(ch) : "–", align: "right", color: pctColor(ch) },
-                { v: d.src ? `<a href="${d.src}" target="_blank" style="color:var(--accent-blue);text-decoration:none">${d.note || '링크'}</a>` : (d.note || '–'), isHtml: true }];
         }
     },
     {

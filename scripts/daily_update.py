@@ -632,9 +632,10 @@ def fetch_roblox(content, changes):
         clean = lambda n: re.sub(r'["\\\n]', '', n)[:40]
         from datetime import timezone
         hh = (datetime.now(timezone.utc) + timedelta(hours=9)).strftime('%H:%M')
+        et = (datetime.now(timezone.utc) - timedelta(hours=5)).strftime('%H시')
         names = ' · '.join(f'{clean(n)} {c/10000:.0f}만' for c, n in gs[:3])
         if indicator_span(content, 'rblx_ccu_top'):
-            content, ok = append_point(content, 'rblx_ccu_top', label, tot, note=f'{hh} KST 스냅샷 · 게임 {len(gs)}개 합계 · 1~3위: {names}')
+            content, ok = append_point(content, 'rblx_ccu_top', label, tot, note=f'{hh} KST(미 동부 약 {et}) 스냅샷 · 게임 {len(gs)}개 합계 · 1~3위: {names}')
             content, _ = append_point(content, 'rblx_ccu_top', label, t10, product=0)
             if ok: changes.append(f'rblx_ccu_top {label} = {tot:,}')
         if indicator_span(content, 'rblx_ccu_conc'):
@@ -691,7 +692,7 @@ def main():
         print('· 게임 매출 순위 (애플 앱스토어)...'); content = fetch_appstore_ranks(content, changes)
         print('· 게임 매출 순위 (구글플레이)...'); content = fetch_gplay_ranks(content, changes)
         print('· 스팀 최고 판매 순위...'); content = fetch_steam_ranks(content, changes)
-        print('· 로블록스 동시접속자 (탐색 차트)...'); content = fetch_roblox(content, changes)
+        # 로블록스 동시접속자는 미국 저녁 시간대에 맞춰 별도 작업(매일 08:47 KST, _inb/rblx_update.py)이 찍는다 — 여기서는 호출하지 않음
         if not changes:
             print('\n변경 없음 — 저장/커밋 불필요'); return
         content = bump_data_updated(content)

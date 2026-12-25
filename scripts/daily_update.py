@@ -540,6 +540,25 @@ def fetch_ship_prices(content, changes):
     if not n: print('  선종별 신조선가: 새 주간 값 없음')
     return content
 
+# 신조선가 장기 추이 카드(ship_px_long, 2026-12-26 추가) — 연 1회 과거값(보도 인용) 뒤에 주간 값을 이어 붙인다.
+# 주간 값은 따로 받지 않고 ship_px_gas(LNG 174K)·ship_px_tanker(VLCC) 카드에 새로 들어온 점을 그대로 옮긴다.
+def sync_ship_long(content, changes):
+    if not indicator_span(content, 'ship_px_long'):
+        return content
+    for src, prod, nm in (('ship_px_gas', None, 'LNG'), ('ship_px_tanker', 0, 'VLCC')):
+        try:
+            sp = data_array_span(content, src)
+            if not sp: continue
+            pts = re.findall(r'label:\s*"(\d{4}-\d\d-\d\d)",\s*value:\s*([\d.]+)', content[sp[0]:sp[1]])
+            last = last_label(content, 'ship_px_long', prod) or ''
+            for lab, v in pts:
+                if lab > last:
+                    content, ok = append_point(content, 'ship_px_long', lab, float(v), product=prod)
+                    if ok: changes.append(f'ship_px_long {nm} {lab} = {v}')
+        except Exception as e:
+            print(f'  ship_px_long {nm} skip: {e}')
+    return content
+
 def fetch_kto_inbound(content, changes):
     """방한 외래관광객 월 통계 (한국관광 데이터랩 국가별 방한현황) — 전체 + 중국·일본·대만·미국(products 0~3)"""
     import urllib.request, urllib.parse
@@ -689,6 +708,7 @@ def main():
         print('· 방한 외래관광객 (한국관광 데이터랩)...'); content = fetch_kto_inbound(content, changes)
         print('· 클락슨 신조선가 (텔레그램 웹 미리보기)...'); content = fetch_clarksons_web(content, changes)
         print('· 선종별 신조선가 (텔레그램 웹 미리보기)...'); content = fetch_ship_prices(content, changes)
+        content = sync_ship_long(content, changes)
         print('· 게임 매출 순위 (애플 앱스토어)...'); content = fetch_appstore_ranks(content, changes)
         print('· 게임 매출 순위 (구글플레이)...'); content = fetch_gplay_ranks(content, changes)
         print('· 스팀 최고 판매 순위...'); content = fetch_steam_ranks(content, changes)

@@ -414,7 +414,7 @@ const DATA_UPDATED = "2026-12-25";
 // IND_SCHEDULE: 다음 발표 예정일·지연 판정에 쓰는 규칙. type = daily(매일) · bday(평일) · weekly(dow 0=일) · monthly(day=발표일, lag=몇 달 전 데이터) · quarterly(분기보고서 기한)
 //   dates: 회사·기관이 공지한 확정 발표일(있으면 우선). approx:true = 발표일이 날마다 조금씩 달라 「예상」으로 표시.
 const IND_SCHEDULE = {
-  "dn_backlog": {type:"quarterly", text:"DN오토모티브 분기 IR자료 (3월·5월·8월·11월 중하순) — 수동 갱신"},
+  "dn_backlog": {type:"quarterly", text:"DN오토모티브 분기 IR자료 (3월·5월·8월·11월 중하순) — 3·5·8·11월 25일 자동 확인"},
   "usmto": {type:"monthly", day:14, lag:2, approx:true, text:"AMT USMTO 보도자료 — 매월 둘째 주 월요일 무렵 전전월분"},
   "cw_mt_export": {type:"monthly", day:15, lag:1, approx:true, text:"관세청 무역통계 지역별 실적 — 매월 15일경 전월 확정치"},
   "exp_cw_engine": {type:"monthly", day:15, lag:1, approx:true, text:"관세청 무역통계 지역별 실적 — 매월 15일경 전월 확정치"},

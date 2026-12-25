@@ -417,10 +417,10 @@ const IND_SCHEDULE = {
   "dn_adv": {type:"quarterly", text:"DN오토모티브 분기·반기·사업보고서 (기한 5/15 · 8/14 · 11/14 · 3/31) — 수동 갱신"},
   "dn_backlog": {type:"quarterly", noStale:true, text:"디엔솔루션즈 수주잔고 — 상장 철회(2025-04) 이후 미공시. 새 공시가 나올 때만 수동 갱신"},
   "cw_mt_export": {type:"monthly", day:15, lag:1, approx:true, text:"관세청 무역통계 지역별 실적 — 매월 15일경 전월 확정치"},
-  "lmt_space_backlog": {type:"quarterly", text:"록히드마틴 분기 실적발표 1월·4월·7월·10월 셋째~넷째 주"},
-  "ba_backlog": {type:"quarterly", text:"분기 실적발표 1월 말·4월 말·7월 말·10월 말, 10-Q는 그 직후"},
-  "spcx_rpo": {type:"quarterly", text:"분기 10-Q (분기 종료 후 약 40~45일)"},
-  "rklb_rpo": {type:"quarterly", text:"분기 실적발표·10-Q (2월·5월·8월·11월 초)"},
+  "lmt_space_backlog": {type:"quarterly", lagDays:22, approx:true, text:"록히드마틴 분기 실적발표 분기말 후 약 3주 — 부문별 잔고 표"},
+  "ba_backlog": {type:"quarterly", lagDays:27, approx:true, text:"분기 실적발표 분기말 후 약 4주(1월·4월·7월·10월 말), 10-Q는 그 직후"},
+  "spcx_rpo": {type:"quarterly", lagDays:45, approx:true, text:"분기 10-Q 분기말 후 약 45일 (연간 10-K는 더 늦을 수 있음)"},
+  "rklb_rpo": {type:"quarterly", lagDays:40, approx:true, text:"분기 실적발표·10-Q 분기말 후 약 40일"},
   "exp_cw_engine": {type:"monthly", day:15, lag:1, approx:true, text:"관세청 무역통계 지역별 실적 — 매월 15일경 전월 확정치"},
   "exp_ca_socket": {type:"monthly", day:15, lag:1, approx:true, text:"관세청 무역통계 지역별 실적 — 매월 15일경 전월 확정치"},
   "pcb_kr_hs8534": {type:"monthly", day:25, lag:3, approx:true, text:"관세청 품목별 수출입(HS 8534) — 공공데이터 반영이 2~3개월 늦음 · 갱신 작업 매월 11·25일"},
@@ -453,7 +453,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dn_adv": "2026-12-25", "dn_backlog": "2026-12-25", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20"};
+const IND_UPDATED = {"ba_backlog": "2026-12-25", "bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "cw_mt_export": "2026-12-25", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dn_adv": "2026-12-25", "dn_backlog": "2026-12-25", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "lmt_space_backlog": "2026-12-25", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "rklb_rpo": "2026-12-25", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "spcx_rpo": "2026-12-25"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -3336,9 +3336,9 @@ function indSchedInfo(ind,lastLabel){
     expected=_ym(_addM(t, -(sc.lag||1) - (t.getDate()>=d?0:1)));
     if(sc.dates){ const f=sc.dates.find(x=>x>=_ymd(t)); if(f){ next=new Date(f+"T00:00:00"); approx=false; } } }
   else if(sc.type==="quarterly"){ const y=t.getFullYear(); const dl=[[y,0,"-12",y-1,2,31],[y,1,"-03",y,4,15],[y,2,"-06",y,7,14],[y,3,"-09",y,10,14]];
-    const cands=[]; for(const yy of [y-1,y,y+1]){ cands.push([new Date(yy,2,31),(yy-1)+"-12"],[new Date(yy,4,15),yy+"-03"],[new Date(yy,7,14),yy+"-06"],[new Date(yy,10,14),yy+"-09"]); }
+    const cands=[]; for(const yy of [y-1,y,y+1]){ if(sc.lagDays){ /* 해외: 분기말 + lagDays 일 (예상) */ for(const [mo,lab] of [[2,"-03"],[5,"-06"],[8,"-09"],[11,"-12"]]){ const d=new Date(yy,mo+1,0); d.setDate(d.getDate()+sc.lagDays); cands.push([d,yy+lab]); } } else cands.push([new Date(yy,2,31),(yy-1)+"-12"],[new Date(yy,4,15),yy+"-03"],[new Date(yy,7,14),yy+"-06"],[new Date(yy,10,14),yy+"-09"]); }
     cands.sort((a,b)=>a[0]-b[0]); const past=cands.filter(c=>c[0]<=t); const fut=cands.filter(c=>c[0]>t);
-    expected=past.length?past[past.length-1][1]:null; next=fut.length?fut[0][0]:null; approx=false; }
+    expected=past.length?past[past.length-1][1]:null; next=fut.length?fut[0][0]:null; approx=!!sc.lagDays; }
   let stale=false;
   if(expected && lastLabel){ const L=String(lastLabel); const cmp=(sc.type==="monthly"||sc.type==="quarterly")? L.slice(0,7) : L.slice(0,10); stale = !sc.noStale && /^\d{4}-\d{2}/.test(L) && cmp < expected; }
   return {next: next? _ymd(next):null, approx, stale, expected, text: sc.text};

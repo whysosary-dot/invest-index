@@ -409,7 +409,7 @@ body{background:var(--bg) !important;color:var(--text) !important;font-family:va
 // ║                                                                ║
 // ╚══════════════════════════════════════════════════════════════════╝
 
-const DATA_UPDATED = "2026-12-25";
+const DATA_UPDATED = "2026-12-26";
 // ─── 지표별 발표 주기·갱신 기록 (2026-12-24 추가) ───
 // IND_SCHEDULE: 다음 발표 예정일·지연 판정에 쓰는 규칙. type = daily(매일) · bday(평일) · weekly(dow 0=일) · monthly(day=발표일, lag=몇 달 전 데이터) · quarterly(분기보고서 기한)
 //   dates: 회사·기관이 공지한 확정 발표일(있으면 우선). approx:true = 발표일이 날마다 조금씩 달라 「예상」으로 표시.
@@ -451,7 +451,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"bd2_gp_rank": "2026-12-25", "bd2_ios_rank": "2026-12-25", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-26", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-25", "nikke_ios_rank": "2026-12-25", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-25", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_long": "2026-12-26", "ship_px_tanker": "2026-12-20", "usmto": "2026-12-25"};
+const IND_UPDATED = {"bd2_gp_rank": "2026-12-26", "bd2_ios_rank": "2026-12-26", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-26", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-26", "nikke_ios_rank": "2026-12-26", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-26", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_long": "2026-12-26", "ship_px_tanker": "2026-12-20", "usmto": "2026-12-25"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -1795,6 +1795,7 @@ const INDICATORS = [
             { name: "홍콩", data: [
                 { label: "2026-12-24", value: 85, note: "앱스토어 홍콩 게임 매출 85위" },
             { label: "2026-12-25", value: 86, note: "앱스토어 홍콩 게임 매출 86위" },
+            { label: "2026-12-26", value: 85, note: "앱스토어 홍콩 게임 매출 85위" },
         ] },
             { name: "한국", data: [
             ] },
@@ -1824,20 +1825,24 @@ const INDICATORS = [
         data: [
             { label: "2026-12-24", value: 24, note: "구글플레이 대만 게임 매출 24위" },
             { label: "2026-12-25", value: 32, note: "구글플레이 대만 게임 매출 32위" },
+            { label: "2026-12-26", value: 35, note: "구글플레이 대만 게임 매출 35위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
             { name: "홍콩", data: [
                 { label: "2026-12-24", value: 12, note: "구글플레이 홍콩 게임 매출 12위" },
             { label: "2026-12-25", value: 18, note: "구글플레이 홍콩 게임 매출 18위" },
+            { label: "2026-12-26", value: 20, note: "구글플레이 홍콩 게임 매출 20위" },
         ] },
             { name: "한국", data: [
                 { label: "2026-12-24", value: 80, note: "구글플레이 한국 게임 매출 80위" },
             { label: "2026-12-25", value: 98, note: "구글플레이 한국 게임 매출 98위" },
+            { label: "2026-12-26", value: 108, note: "구글플레이 한국 게임 매출 108위" },
         ] },
             { name: "일본", data: [
                 { label: "2026-12-24", value: 74, note: "구글플레이 일본 게임 매출 74위" },
             { label: "2026-12-25", value: 105, note: "구글플레이 일본 게임 매출 105위" },
+            { label: "2026-12-26", value: 124, note: "구글플레이 일본 게임 매출 124위" },
         ] },
             { name: "미국", data: [
             ] }
@@ -1863,12 +1868,14 @@ const INDICATORS = [
         data: [
             { label: "2026-12-24", value: 40, note: "앱스토어 일본 게임 매출 40위" },
             { label: "2026-12-25", value: 64, note: "앱스토어 일본 게임 매출 64위" },
+            { label: "2026-12-26", value: 68, note: "앱스토어 일본 게임 매출 68위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
             { name: "한국", data: [
                 { label: "2026-12-24", value: 59, note: "앱스토어 한국 게임 매출 59위" },
             { label: "2026-12-25", value: 72, note: "앱스토어 한국 게임 매출 72위" },
+            { label: "2026-12-26", value: 76, note: "앱스토어 한국 게임 매출 76위" },
         ] },
             { name: "대만", data: [
                 { label: "2026-12-24", value: 98, note: "앱스토어 대만 게임 매출 98위" },
@@ -1900,24 +1907,29 @@ const INDICATORS = [
         data: [
             { label: "2026-12-24", value: 29, note: "구글플레이 일본 게임 매출 29위" },
             { label: "2026-12-25", value: 28, note: "구글플레이 일본 게임 매출 28위" },
+            { label: "2026-12-26", value: 30, note: "구글플레이 일본 게임 매출 30위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
             { name: "한국", data: [
                 { label: "2026-12-24", value: 34, note: "구글플레이 한국 게임 매출 34위" },
             { label: "2026-12-25", value: 34, note: "구글플레이 한국 게임 매출 34위" },
+            { label: "2026-12-26", value: 35, note: "구글플레이 한국 게임 매출 35위" },
         ] },
             { name: "대만", data: [
                 { label: "2026-12-24", value: 67, note: "구글플레이 대만 게임 매출 67위" },
             { label: "2026-12-25", value: 74, note: "구글플레이 대만 게임 매출 74위" },
+            { label: "2026-12-26", value: 71, note: "구글플레이 대만 게임 매출 71위" },
         ] },
             { name: "홍콩", data: [
                 { label: "2026-12-24", value: 74, note: "구글플레이 홍콩 게임 매출 74위" },
             { label: "2026-12-25", value: 76, note: "구글플레이 홍콩 게임 매출 76위" },
+            { label: "2026-12-26", value: 81, note: "구글플레이 홍콩 게임 매출 81위" },
         ] },
             { name: "미국", data: [
                 { label: "2026-12-24", value: 96, note: "구글플레이 미국 게임 매출 96위" },
             { label: "2026-12-25", value: 101, note: "구글플레이 미국 게임 매출 101위" },
+            { label: "2026-12-26", value: 113, note: "구글플레이 미국 게임 매출 113위" },
         ] }
         ],
         tableHeaders: ["날짜", "일본 순위", "비고"],
@@ -2082,6 +2094,7 @@ const INDICATORS = [
             { label: "2026-12-23", value: 200261, note: "스팀 동접 스냅샷 (05:00 KST)" },
             { label: "2026-12-24", value: 205841, note: "스팀 동접 스냅샷 (05:00 KST)" },
             { label: "2026-12-25", value: 202735, note: "스팀 동접 스냅샷 (05:00 KST)" },
+            { label: "2026-12-26", value: 241014, note: "스팀 동접 스냅샷 (05:00 KST)" },
             // ↑ 새 데이터를 여기에 추가
         ],
         tableHeaders: ["월", "피크 동접", "전월비", "출처"],

@@ -567,6 +567,49 @@ def fetch_kto_inbound(content, changes):
         print(f'  kto_inbound skip: {e}')
     return content
 
+# 스팀 최고 판매 순위 (2026-12-26 추가) — 스토어 검색 「최고 판매」 목록에서 게임(category1=998)만 세어 위치를 순위로 기록. 1000위 밖인 날은 점을 찍지 않는다.
+STEAM_GAMES = {
+    'lop_steam_rank': {'appid': '1627720', 'order': [('globaltopsellers', 'us', '글로벌'), ('topsellers', 'kr', '한국'), ('topsellers', 'us', '미국'), ('topsellers', 'jp', '일본'), ('topsellers', 'cn', '중국')]},   # P의 거짓 (네오위즈)
+}
+
+def steam_rank(appid, flt, cc, limit=1000):
+    import urllib.request
+    ids = []
+    for st in range(0, limit, 100):
+        rq = urllib.request.Request(f'https://store.steampowered.com/search/results/?query&start={st}&count=100&filter={flt}&infinite=1&cc={cc}&l=english&category1=998',
+                                    headers={'User-Agent': UA['User-Agent'], 'Accept-Language': 'en-US'})
+        j = json.loads(urllib.request.urlopen(rq, timeout=25).read().decode('utf-8', 'replace'))
+        a = re.findall(r'data-ds-appid="(\d+)"', j.get('results_html', ''))
+        if not a:
+            break
+        ids += a
+        if appid in ids:
+            return ids.index(appid) + 1
+    if len(ids) < 300:
+        raise RuntimeError(f'목록이 {len(ids)}개뿐 — 응답 이상')
+    return None
+
+def fetch_steam_ranks(content, changes):
+    label = os.environ.get('AS_LABEL') or datetime.now().strftime('%Y-%m-%d')
+    for g, o in STEAM_GAMES.items():
+        if not indicator_span(content, g):
+            continue
+        got = []
+        for n, (flt, cc, nm) in enumerate(o['order']):
+            prod = None if n == 0 else n - 1
+            try:
+                if has_label(content, g, label, prod):
+                    continue
+                r = steam_rank(o['appid'], flt, cc)
+                if r is None:
+                    print(f'  {g} {nm}: 1000위 밖'); continue
+                content, ok = append_point(content, g, label, r, note=f'스팀 {nm} 최고 판매 {r}위', product=prod)
+                if ok: got.append(f'{nm} {r}위')
+            except Exception as e:
+                print(f'  {g} {nm} skip: {e}')
+        if got: changes.append(f'{g} {label}: ' + ', '.join(got))
+    return content
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'last'
     content = load()
@@ -611,6 +654,7 @@ def main():
         print('· 선종별 신조선가 (텔레그램 웹 미리보기)...'); content = fetch_ship_prices(content, changes)
         print('· 게임 매출 순위 (애플 앱스토어)...'); content = fetch_appstore_ranks(content, changes)
         print('· 게임 매출 순위 (구글플레이)...'); content = fetch_gplay_ranks(content, changes)
+        print('· 스팀 최고 판매 순위...'); content = fetch_steam_ranks(content, changes)
         if not changes:
             print('\n변경 없음 — 저장/커밋 불필요'); return
         content = bump_data_updated(content)

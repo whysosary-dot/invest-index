@@ -610,6 +610,42 @@ def fetch_steam_ranks(content, changes):
         if got: changes.append(f'{g} {label}: ' + ', '.join(got))
     return content
 
+# 로블록스 동시접속자 (2026-12-26 추가) — 로블록스 탐색 차트 「Top Playing Now」(상위 약 100개 게임)의 게임별 접속자 스냅샷.
+# 플랫폼 전체 동접은 공식 API 가 없어 상위 게임 합계를 하한 대용치로 쓴다. rblx_ccu_top = 합계, rblx_ccu_conc = 쏠림(비중 %).
+def roblox_top_playing():
+    import urllib.request
+    rq = urllib.request.Request('https://apis.roblox.com/explore-api/v1/get-sort-content?sessionId=1&sortId=top-playing-now', headers={'User-Agent': UA['User-Agent']})
+    gs = json.loads(urllib.request.urlopen(rq, timeout=30).read().decode('utf-8', 'replace')).get('games', [])
+    gs = sorted([(int(x.get('playerCount') or 0), str(x.get('name') or '')) for x in gs], reverse=True)
+    if len(gs) < 80 or gs[0][0] < 50000:
+        raise RuntimeError(f'목록 이상 (게임 {len(gs)}개)')
+    return gs
+
+def fetch_roblox(content, changes):
+    if not (indicator_span(content, 'rblx_ccu_top') or indicator_span(content, 'rblx_ccu_conc')):
+        return content
+    label = os.environ.get('AS_LABEL') or datetime.now().strftime('%Y-%m-%d')
+    try:
+        if has_label(content, 'rblx_ccu_top', label) and has_label(content, 'rblx_ccu_conc', label):
+            return content
+        gs = roblox_top_playing(); tot = sum(c for c, _ in gs); t10 = sum(c for c, _ in gs[:10]); t3 = sum(c for c, _ in gs[:3])
+        clean = lambda n: re.sub(r'["\\\n]', '', n)[:40]
+        from datetime import timezone
+        hh = (datetime.now(timezone.utc) + timedelta(hours=9)).strftime('%H:%M')
+        names = ' · '.join(f'{clean(n)} {c/10000:.0f}만' for c, n in gs[:3])
+        if indicator_span(content, 'rblx_ccu_top'):
+            content, ok = append_point(content, 'rblx_ccu_top', label, tot, note=f'{hh} KST 스냅샷 · 게임 {len(gs)}개 합계 · 1~3위: {names}')
+            content, _ = append_point(content, 'rblx_ccu_top', label, t10, product=0)
+            if ok: changes.append(f'rblx_ccu_top {label} = {tot:,}')
+        if indicator_span(content, 'rblx_ccu_conc'):
+            content, ok = append_point(content, 'rblx_ccu_conc', label, round(gs[0][0] / tot * 100, 1), note=f'1위 {clean(gs[0][1])} {gs[0][0]:,}명 / 합계 {tot:,}명')
+            content, _ = append_point(content, 'rblx_ccu_conc', label, round(t3 / tot * 100, 1), product=0)
+            content, _ = append_point(content, 'rblx_ccu_conc', label, round(t10 / tot * 100, 1), product=1)
+            if ok: changes.append(f'rblx_ccu_conc {label}: 1위 {gs[0][0]/tot*100:.1f}%')
+    except Exception as e:
+        print(f'  roblox skip: {e}')
+    return content
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'last'
     content = load()
@@ -655,6 +691,7 @@ def main():
         print('· 게임 매출 순위 (애플 앱스토어)...'); content = fetch_appstore_ranks(content, changes)
         print('· 게임 매출 순위 (구글플레이)...'); content = fetch_gplay_ranks(content, changes)
         print('· 스팀 최고 판매 순위...'); content = fetch_steam_ranks(content, changes)
+        print('· 로블록스 동시접속자 (탐색 차트)...'); content = fetch_roblox(content, changes)
         if not changes:
             print('\n변경 없음 — 저장/커밋 불필요'); return
         content = bump_data_updated(content)

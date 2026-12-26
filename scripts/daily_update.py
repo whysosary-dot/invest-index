@@ -499,7 +499,7 @@ def fetch_gplay_ranks(content, changes):
 # 글에 실리지 않은 주는 점이 없고, 차트가 앞뒤 점을 직선으로 잇는다. (지표, products 인덱스 또는 None=대표선, 글 속 선형 이름, 규격 앞부분)
 SHIP_PX = [
     ('ship_px_tanker', None, 'VLCC', '315'), ('ship_px_tanker', 0, 'Suezmax', '156'), ('ship_px_tanker', 1, 'Aframax', '113'), ('ship_px_tanker', 2, 'LR1', '73'), ('ship_px_tanker', 3, 'MR', '47'),
-    ('ship_px_container', None, 'Neo-panamax', '13-14K'),   # Feeder 는 사용자 요청으로 제외(2026-12-24)
+    ('ship_px_container', None, 'Neo-panamax', '13-14K'), ('ship_px_container', 0, 'Feeder', '1,800'),   # Feeder 는 2026-12-24 제외 → 2026-12-26 사용자 요청으로 복구
     ('ship_px_gas', None, 'Conventional', '174K'), ('ship_px_gas', 0, 'VLGC', '88'), ('ship_px_gas', 1, 'VLAC', '88'),
 ]
 

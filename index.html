@@ -466,7 +466,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"bd2_gp_rank": "2026-12-27", "bd2_ios_rank": "2026-12-27", "clarksons_newbuild": "2026-12-27", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_as_fo": "2026-12-26", "exp_as_pcb": "2026-12-26", "exp_bs_fit": "2026-12-26", "exp_ca_socket": "2026-12-24", "exp_cj_ncm": "2026-12-26", "exp_cj_pcb": "2026-12-26", "exp_cw_engine": "2026-12-24", "exp_cw_lf": "2026-12-26", "exp_gj_tr": "2026-12-26", "exp_jc_pi": "2026-12-26", "exp_pt_alfoil": "2026-12-26", "exp_sn_cos": "2026-12-26", "exp_un_f": "2026-12-26", "exp_wj_uv": "2026-12-26", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jja_pax": "2026-12-26", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kdci": "2026-12-26", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-27", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-27", "nikke_ios_rank": "2026-12-27", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-27", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-27", "ship_px_gas": "2026-12-27", "ship_px_tanker": "2026-12-27", "sm_album": "2026-12-26", "usmto": "2026-12-25", "yg_album": "2026-12-26"};
+const IND_UPDATED = {"bd2_gp_rank": "2026-12-27", "bd2_ios_rank": "2026-12-27", "clarksons_newbuild": "2026-12-27", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_as_fo": "2026-12-26", "exp_as_pcb": "2026-12-26", "exp_bs_fit": "2026-12-26", "exp_ca_socket": "2026-12-24", "exp_cj_ncm": "2026-12-26", "exp_cj_pcb": "2026-12-26", "exp_cw_engine": "2026-12-24", "exp_cw_lf": "2026-12-26", "exp_gj_tr": "2026-12-26", "exp_jc_pi": "2026-12-26", "exp_pt_alfoil": "2026-12-26", "exp_sn_cos": "2026-12-26", "exp_un_f": "2026-12-26", "exp_wj_uv": "2026-12-26", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jja_pax": "2026-12-26", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kdci": "2026-12-26", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-27", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-27", "nikke_ios_rank": "2026-12-27", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-27", "rblx_ccu_top": "2026-12-27", "ship_px_container": "2026-12-27", "ship_px_gas": "2026-12-27", "ship_px_tanker": "2026-12-27", "sm_album": "2026-12-26", "usmto": "2026-12-25", "yg_album": "2026-12-26"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -3205,11 +3205,13 @@ const INDICATORS = [
         chartLines: ["상위 10개 합계"],
         data: [
             { label: "2026-12-26", value: 8939823, note: "21:19 KST(미 동부 약 07시) 스냅샷 · 게임 96개 합계 · 1~3위: Anime Pixel Legends 136만 · [FREE 🎁] Blox Fruits 107만 · Steal An Egg 101만" },
+            { label: "2026-12-27", value: 7904048, note: "08:06 KST(미 동부 약 18시) 스냅샷 · 게임 96개 합계 · 1~3위: Anime Pixel Legends 114만 · [FREE 🎁] Blox Fruits 92만 · Steal An Egg 47만" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
             { name: "상위 10개 합계", data: [
             { label: "2026-12-26", value: 5280882 },
+            { label: "2026-12-27", value: 4245910 },
         ] }
         ]
     },

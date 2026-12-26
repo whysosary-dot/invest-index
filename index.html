@@ -409,7 +409,7 @@ body{background:var(--bg) !important;color:var(--text) !important;font-family:va
 // ║                                                                ║
 // ╚══════════════════════════════════════════════════════════════════╝
 
-const DATA_UPDATED = "2026-12-26";
+const DATA_UPDATED = "2026-12-27";
 // ─── 지표별 발표 주기·갱신 기록 (2026-12-24 추가) ───
 // IND_SCHEDULE: 다음 발표 예정일·지연 판정에 쓰는 규칙. type = daily(매일) · bday(평일) · weekly(dow 0=일) · monthly(day=발표일, lag=몇 달 전 데이터) · quarterly(분기보고서 기한)
 //   dates: 회사·기관이 공지한 확정 발표일(있으면 우선). approx:true = 발표일이 날마다 조금씩 달라 「예상」으로 표시.
@@ -452,7 +452,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"bd2_gp_rank": "2026-12-26", "bd2_ios_rank": "2026-12-26", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_as_pcb": "2026-12-26", "exp_ca_socket": "2026-12-24", "exp_cj_pcb": "2026-12-26", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-26", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-26", "nikke_ios_rank": "2026-12-26", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-26", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "usmto": "2026-12-25"};
+const IND_UPDATED = {"bd2_gp_rank": "2026-12-27", "bd2_ios_rank": "2026-12-27", "clarksons_newbuild": "2026-12-27", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_as_pcb": "2026-12-26", "exp_ca_socket": "2026-12-24", "exp_cj_pcb": "2026-12-26", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-27", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-27", "nikke_ios_rank": "2026-12-27", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-27", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-27", "ship_px_gas": "2026-12-27", "ship_px_tanker": "2026-12-27", "usmto": "2026-12-25"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -1174,6 +1174,7 @@ const INDICATORS = [
             { label: "2026-12-04", value: 187.46, note: "강경태 텔레그램" },
             { label: "2026-12-11", value: 187.62, note: "강경태 텔레그램" },
             { label: "2026-12-18", value: 187.63, note: "강경태 텔레그램" },
+            { label: "2026-12-25", value: 187.95, note: "강경태 텔레그램" },
             // ↑ 새 데이터를 여기에 추가 (매주 일요일)
         ],
         tableHeaders: ["주간", "신조선가 (pt)", "전주비", "출처"],
@@ -1245,6 +1246,7 @@ const INDICATORS = [
             { label: "2026-12-04", value: 132.5, note: "VLCC · 강경태 텔레그램" },
             { label: "2026-12-11", value: 132.5, note: "VLCC · 강경태 텔레그램" },
             { label: "2026-12-18", value: 132.5, note: "VLCC · 강경태 텔레그램" },
+            { label: "2026-12-25", value: 132.5, note: "VLCC · 강경태 텔레그램" },
             // ↑ 새 데이터를 여기에 추가 (매주 자동)
         ],
         products: [
@@ -1292,7 +1294,8 @@ const INDICATORS = [
                 { label: "2026-12-04", value: 91.0 },
                 { label: "2026-12-11", value: 91.5 },
                 { label: "2026-12-18", value: 91.5 },
-            ] },
+            { label: "2026-12-25", value: 91.5 },
+        ] },
             { name: "Aframax (113~115K DWT)", data: [
                 { label: "2026-02-27", value: 72.5 },
                 { label: "2026-03-06", value: 73.0 },
@@ -1337,7 +1340,8 @@ const INDICATORS = [
                 { label: "2026-12-04", value: 77.0 },
                 { label: "2026-12-11", value: 77.0 },
                 { label: "2026-12-18", value: 77.0 },
-            ] },
+            { label: "2026-12-25", value: 77.5 },
+        ] },
             { name: "LR1 (73~75K DWT)", data: [
                 { label: "2026-03-13", value: 59.5 },
                 { label: "2026-03-20", value: 60.0 },
@@ -1380,7 +1384,8 @@ const INDICATORS = [
                 { label: "2026-12-04", value: 63.0 },
                 { label: "2026-12-11", value: 63.5 },
                 { label: "2026-12-18", value: 63.5 },
-            ] },
+            { label: "2026-12-25", value: 64.0 },
+        ] },
             { name: "MR (47~51K DWT)", data: [
                 { label: "2026-03-13", value: 49.5 },
                 { label: "2026-03-20", value: 50.0 },
@@ -1423,7 +1428,8 @@ const INDICATORS = [
                 { label: "2026-12-04", value: 53.0 },
                 { label: "2026-12-11", value: 53.5 },
                 { label: "2026-12-18", value: 53.5 },
-            ] }
+            { label: "2026-12-25", value: 54.0 },
+        ] }
         ],
         tableHeaders: ["주간", "VLCC (315~320K DWT) (백만달러)", "전주비", "출처"],
         tableRow(d, i, arr) {
@@ -1471,6 +1477,7 @@ const INDICATORS = [
             { label: "2026-12-04", value: 176.0, note: "Neo-panamax · 강경태 텔레그램" },
             { label: "2026-12-11", value: 176.0, note: "Neo-panamax · 강경태 텔레그램" },
             { label: "2026-12-18", value: 176.0, note: "Neo-panamax · 강경태 텔레그램" },
+            { label: "2026-12-25", value: 176.0, note: "Neo-panamax · 강경태 텔레그램" },
             // ↑ 새 데이터를 여기에 추가 (매주 자동)
         ],
         products: [
@@ -1500,7 +1507,8 @@ const INDICATORS = [
                 { label: "2026-12-04", value: 34.0 },
                 { label: "2026-12-11", value: 34.0 },
                 { label: "2026-12-18", value: 34.0 },
-            ] },
+            { label: "2026-12-25", value: 34.0 },
+        ] },
 
         ],
         tableHeaders: ["주간", "Neo-panamax (13~14K TEU, LNG 이중연료) (백만달러)", "전주비", "출처"],
@@ -1565,6 +1573,7 @@ const INDICATORS = [
             { label: "2026-12-04", value: 244.5, note: "Conventional · 강경태 텔레그램" },
             { label: "2026-12-11", value: 244.5, note: "Conventional · 강경태 텔레그램" },
             { label: "2026-12-18", value: 244.5, note: "Conventional · 강경태 텔레그램" },
+            { label: "2026-12-25", value: 244.5, note: "Conventional · 강경태 텔레그램" },
             // ↑ 새 데이터를 여기에 추가 (매주 자동)
         ],
         products: [
@@ -1594,7 +1603,8 @@ const INDICATORS = [
                 { label: "2026-12-04", value: 116.0 },
                 { label: "2026-12-11", value: 116.0 },
                 { label: "2026-12-18", value: 116.0 },
-            ] },
+            { label: "2026-12-25", value: 116.0 },
+        ] },
             { name: "VLAC (88~93K cbm)", data: [
                 { label: "2026-07-10", value: 115.0 },
                 { label: "2026-07-17", value: 115.0 },
@@ -1620,7 +1630,8 @@ const INDICATORS = [
                 { label: "2026-12-04", value: 117.5 },
                 { label: "2026-12-11", value: 117.5 },
                 { label: "2026-12-18", value: 117.5 },
-            ] }
+            { label: "2026-12-25", value: 117.5 },
+        ] }
         ],
         tableHeaders: ["주간", "LNG 운반선 (174K cbm) (백만달러)", "전주비", "출처"],
         tableRow(d, i, arr) {
@@ -1666,17 +1677,21 @@ const INDICATORS = [
         chartLines: ["한국", "미국", "일본", "중국"],
         data: [
             { label: "2026-12-26", value: 154, note: "스팀 글로벌 최고 판매 154위" },
+            { label: "2026-12-27", value: 175, note: "스팀 글로벌 최고 판매 175위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
             { name: "한국", data: [
             { label: "2026-12-26", value: 132, note: "스팀 한국 최고 판매 132위" },
+            { label: "2026-12-27", value: 193, note: "스팀 한국 최고 판매 193위" },
         ] },
             { name: "미국", data: [
             { label: "2026-12-26", value: 115, note: "스팀 미국 최고 판매 115위" },
+            { label: "2026-12-27", value: 141, note: "스팀 미국 최고 판매 141위" },
         ] },
             { name: "일본", data: [
             { label: "2026-12-26", value: 280, note: "스팀 일본 최고 판매 280위" },
+            { label: "2026-12-27", value: 336, note: "스팀 일본 최고 판매 336위" },
         ] },
             { name: "중국", data: [
             { label: "2026-12-26", value: 297, note: "스팀 중국 최고 판매 297위" },
@@ -1756,6 +1771,7 @@ const INDICATORS = [
                 { label: "2026-12-24", value: 85, note: "앱스토어 홍콩 게임 매출 85위" },
             { label: "2026-12-25", value: 86, note: "앱스토어 홍콩 게임 매출 86위" },
             { label: "2026-12-26", value: 85, note: "앱스토어 홍콩 게임 매출 85위" },
+            { label: "2026-12-27", value: 92, note: "앱스토어 홍콩 게임 매출 92위" },
         ] },
             { name: "한국", data: [
             { label: "2026-12-03", value: 38, note: "앱스토어 한국 게임 매출 38위 (센서타워 집계)" },
@@ -1883,6 +1899,7 @@ const INDICATORS = [
             { label: "2026-12-24", value: 24, note: "구글플레이 대만 게임 매출 24위" },
             { label: "2026-12-25", value: 32, note: "구글플레이 대만 게임 매출 32위" },
             { label: "2026-12-26", value: 35, note: "구글플레이 대만 게임 매출 35위" },
+            { label: "2026-12-27", value: 37, note: "구글플레이 대만 게임 매출 37위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
@@ -1977,6 +1994,7 @@ const INDICATORS = [
                 { label: "2026-12-24", value: 12, note: "구글플레이 홍콩 게임 매출 12위" },
             { label: "2026-12-25", value: 18, note: "구글플레이 홍콩 게임 매출 18위" },
             { label: "2026-12-26", value: 20, note: "구글플레이 홍콩 게임 매출 20위" },
+            { label: "2026-12-27", value: 24, note: "구글플레이 홍콩 게임 매출 24위" },
         ] },
             { name: "한국", data: [
             { label: "2026-09-28", value: 91, note: "구글플레이 한국 게임 매출 91위 (센서타워 집계)" },
@@ -2037,6 +2055,7 @@ const INDICATORS = [
                 { label: "2026-12-24", value: 80, note: "구글플레이 한국 게임 매출 80위" },
             { label: "2026-12-25", value: 98, note: "구글플레이 한국 게임 매출 98위" },
             { label: "2026-12-26", value: 108, note: "구글플레이 한국 게임 매출 108위" },
+            { label: "2026-12-27", value: 113, note: "구글플레이 한국 게임 매출 113위" },
         ] },
             { name: "일본", data: [
             { label: "2026-09-28", value: 83, note: "구글플레이 일본 게임 매출 83위 (센서타워 집계)" },
@@ -2088,6 +2107,7 @@ const INDICATORS = [
                 { label: "2026-12-24", value: 74, note: "구글플레이 일본 게임 매출 74위" },
             { label: "2026-12-25", value: 105, note: "구글플레이 일본 게임 매출 105위" },
             { label: "2026-12-26", value: 124, note: "구글플레이 일본 게임 매출 124위" },
+            { label: "2026-12-27", value: 131, note: "구글플레이 일본 게임 매출 131위" },
         ] },
             { name: "미국", data: [
             { label: "2026-12-04", value: 173, note: "구글플레이 미국 게임 매출 173위 (센서타워 집계)" },
@@ -2301,6 +2321,7 @@ const INDICATORS = [
                 { label: "2026-12-24", value: 59, note: "앱스토어 한국 게임 매출 59위" },
             { label: "2026-12-25", value: 72, note: "앱스토어 한국 게임 매출 72위" },
             { label: "2026-12-26", value: 76, note: "앱스토어 한국 게임 매출 76위" },
+            { label: "2026-12-27", value: 74, note: "앱스토어 한국 게임 매출 74위" },
         ] },
             { name: "대만", data: [
             { label: "2026-09-28", value: 90, note: "앱스토어 대만 게임 매출 90위 (센서타워 집계)" },
@@ -2433,7 +2454,8 @@ const INDICATORS = [
             { label: "2026-12-22", value: 71, note: "앱스토어 홍콩 게임 매출 71위 (센서타워 집계)" },
             { label: "2026-12-23", value: 76, note: "앱스토어 홍콩 게임 매출 76위 (센서타워 집계)" },
                 { label: "2026-12-24", value: 76, note: "앱스토어 홍콩 게임 매출 76위" },
-            ] },
+            { label: "2026-12-27", value: 80, note: "앱스토어 홍콩 게임 매출 80위" },
+        ] },
             { name: "미국", data: [
             { label: "2026-10-07", value: 95, note: "앱스토어 미국 게임 매출 95위 (센서타워 집계)" },
             { label: "2026-10-08", value: 88, note: "앱스토어 미국 게임 매출 88위 (센서타워 집계)" },
@@ -2575,6 +2597,7 @@ const INDICATORS = [
             { label: "2026-12-24", value: 29, note: "구글플레이 일본 게임 매출 29위" },
             { label: "2026-12-25", value: 28, note: "구글플레이 일본 게임 매출 28위" },
             { label: "2026-12-26", value: 30, note: "구글플레이 일본 게임 매출 30위" },
+            { label: "2026-12-27", value: 33, note: "구글플레이 일본 게임 매출 33위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
@@ -2669,6 +2692,7 @@ const INDICATORS = [
                 { label: "2026-12-24", value: 34, note: "구글플레이 한국 게임 매출 34위" },
             { label: "2026-12-25", value: 34, note: "구글플레이 한국 게임 매출 34위" },
             { label: "2026-12-26", value: 35, note: "구글플레이 한국 게임 매출 35위" },
+            { label: "2026-12-27", value: 34, note: "구글플레이 한국 게임 매출 34위" },
         ] },
             { name: "대만", data: [
             { label: "2026-09-28", value: 39, note: "구글플레이 대만 게임 매출 39위 (센서타워 집계)" },
@@ -2761,6 +2785,7 @@ const INDICATORS = [
                 { label: "2026-12-24", value: 67, note: "구글플레이 대만 게임 매출 67위" },
             { label: "2026-12-25", value: 74, note: "구글플레이 대만 게임 매출 74위" },
             { label: "2026-12-26", value: 71, note: "구글플레이 대만 게임 매출 71위" },
+            { label: "2026-12-27", value: 74, note: "구글플레이 대만 게임 매출 74위" },
         ] },
             { name: "홍콩", data: [
             { label: "2026-09-28", value: 27, note: "구글플레이 홍콩 게임 매출 27위 (센서타워 집계)" },
@@ -2853,6 +2878,7 @@ const INDICATORS = [
                 { label: "2026-12-24", value: 74, note: "구글플레이 홍콩 게임 매출 74위" },
             { label: "2026-12-25", value: 76, note: "구글플레이 홍콩 게임 매출 76위" },
             { label: "2026-12-26", value: 81, note: "구글플레이 홍콩 게임 매출 81위" },
+            { label: "2026-12-27", value: 87, note: "구글플레이 홍콩 게임 매출 87위" },
         ] },
             { name: "미국", data: [
             { label: "2026-09-28", value: 46, note: "구글플레이 미국 게임 매출 46위 (센서타워 집계)" },
@@ -2945,6 +2971,7 @@ const INDICATORS = [
                 { label: "2026-12-24", value: 96, note: "구글플레이 미국 게임 매출 96위" },
             { label: "2026-12-25", value: 101, note: "구글플레이 미국 게임 매출 101위" },
             { label: "2026-12-26", value: 113, note: "구글플레이 미국 게임 매출 113위" },
+            { label: "2026-12-27", value: 111, note: "구글플레이 미국 게임 매출 111위" },
         ] }
         ],
         tableHeaders: ["날짜", "일본 순위", "비고"],
@@ -3110,6 +3137,7 @@ const INDICATORS = [
             { label: "2026-12-24", value: 205841, note: "스팀 동접 스냅샷 (05:00 KST)" },
             { label: "2026-12-25", value: 202735, note: "스팀 동접 스냅샷 (05:00 KST)" },
             { label: "2026-12-26", value: 241014, note: "스팀 동접 스냅샷 (05:00 KST)" },
+            { label: "2026-12-27", value: 261153, note: "스팀 동접 스냅샷 (05:00 KST)" },
             // ↑ 새 데이터를 여기에 추가
         ],
         tableHeaders: ["월", "피크 동접", "전월비", "출처"],

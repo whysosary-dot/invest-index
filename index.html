@@ -444,13 +444,15 @@ const IND_SCHEDULE = {
   "kb_amz_count": {type:"daily", text:"아마존 Best Sellers — 매일 스냅샷"},
   "kb_amz_brand": {type:"daily", text:"아마존 Best Sellers — 매일 스냅샷"},
   "kb_amz_watch": {type:"daily", text:"아마존 Best Sellers — 매일 스냅샷"},
+  "rblx_ios_rank": {type:"daily", noStale:true, text:"애플 앱스토어 게임 매출 순위 — 매일 스냅샷 (100위 밖인 날은 점 없음)"},
+  "rblx_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"},
   "bd2_ios_rank": {type:"daily", noStale:true, text:"애플 앱스토어 게임 매출 순위 — 매일 스냅샷 (100위 밖인 날은 점 없음)"},
   "nikke_ios_rank": {type:"daily", noStale:true, text:"애플 앱스토어 게임 매출 순위 — 매일 스냅샷 (100위 밖인 날은 점 없음)"},
   "bd2_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"},
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"bd2_gp_rank": "2026-12-26", "bd2_ios_rank": "2026-12-26", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-26", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-26", "nikke_ios_rank": "2026-12-26", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-26", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "usmto": "2026-12-25"};
+const IND_UPDATED = {"rblx_ios_rank": "2026-12-26", "rblx_gp_rank": "2026-12-26", "bd2_gp_rank": "2026-12-26", "bd2_ios_rank": "2026-12-26", "clarksons_newbuild": "2026-12-20", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_ca_socket": "2026-12-24", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-26", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-26", "nikke_ios_rank": "2026-12-26", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-26", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-20", "ship_px_gas": "2026-12-20", "ship_px_tanker": "2026-12-20", "usmto": "2026-12-25"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -1618,6 +1620,78 @@ const INDICATORS = [
             { label: "2026-12-26", value: 8250077 },
         ] }
         ]
+    },
+    {
+        id: "rblx_ios_rank",
+        name: "로블록스 애플 앱스토어 게임 매출 순위",
+        mainName: "미국",
+        company: "로블록스(RBLX)",
+        unit: "위",
+        type: "manual",
+        category: "게임",
+        source: "Apple App Store 게임 매출 순위(국가별 TOP100) · 매일 1회 스냅샷",
+        color: "#e11d48",
+        reverseY: true,
+        desc: "로블록스 앱의 Apple App Store 게임 매출 순위입니다(낮을수록 좋음). 로벅스 인앱결제가 부킹(매출)의 큰 몫이라 회사 분기 실적보다 먼저 흐름을 보는 용도입니다. 결제액이 아니라 순위이고, 100위 밖인 날은 점이 없습니다. 2026-12-26부터 수집.",
+        chartLines: ["일본", "한국", "대만", "홍콩"],
+        data: [
+            { label: "2026-12-26", value: 1, note: "앱스토어 미국 게임 매출 1위" },
+            // ↑ 새 데이터를 여기에 추가 (매일 자동)
+        ],
+        products: [
+            { name: "일본", data: [
+            { label: "2026-12-26", value: 13, note: "앱스토어 일본 게임 매출 13위" },
+        ] },
+            { name: "한국", data: [
+            { label: "2026-12-26", value: 1, note: "앱스토어 한국 게임 매출 1위" },
+        ] },
+            { name: "대만", data: [
+            { label: "2026-12-26", value: 7, note: "앱스토어 대만 게임 매출 7위" },
+        ] },
+            { name: "홍콩", data: [
+            { label: "2026-12-26", value: 3, note: "앱스토어 홍콩 게임 매출 3위" },
+        ] }
+        ],
+        tableHeaders: ["날짜", "미국 순위", "비고"],
+        tableRow(d) {
+            return [d.label, { v: d.value + "위", align: "right" }, { v: d.note || '–' }];
+        }
+    },
+    {
+        id: "rblx_gp_rank",
+        name: "로블록스 구글플레이 게임 매출 순위",
+        mainName: "미국",
+        company: "로블록스(RBLX)",
+        unit: "위",
+        type: "manual",
+        category: "게임",
+        source: "Google Play 게임 매출 순위(국가별 TOP200) · 매일 1회 스냅샷",
+        color: "#e11d48",
+        reverseY: true,
+        desc: "로블록스 앱의 Google Play 게임 매출 순위입니다(낮을수록 좋음). 로벅스 인앱결제가 부킹(매출)의 큰 몫이라 회사 분기 실적보다 먼저 흐름을 보는 용도입니다. 결제액이 아니라 순위이고, 200위 밖인 날은 점이 없습니다. 구글이 공개하는 정식 자료가 아니라 스토어 내부 목록을 읽은 값입니다. 2026-12-26부터 수집.",
+        chartLines: ["일본", "한국", "대만", "홍콩"],
+        data: [
+            { label: "2026-12-26", value: 2, note: "구글플레이 미국 게임 매출 2위" },
+            // ↑ 새 데이터를 여기에 추가 (매일 자동)
+        ],
+        products: [
+            { name: "일본", data: [
+            { label: "2026-12-26", value: 33, note: "구글플레이 일본 게임 매출 33위" },
+        ] },
+            { name: "한국", data: [
+            { label: "2026-12-26", value: 1, note: "구글플레이 한국 게임 매출 1위" },
+        ] },
+            { name: "대만", data: [
+            { label: "2026-12-26", value: 12, note: "구글플레이 대만 게임 매출 12위" },
+        ] },
+            { name: "홍콩", data: [
+            { label: "2026-12-26", value: 2, note: "구글플레이 홍콩 게임 매출 2위" },
+        ] }
+        ],
+        tableHeaders: ["날짜", "미국 순위", "비고"],
+        tableRow(d) {
+            return [d.label, { v: d.value + "위", align: "right" }, { v: d.note || '–' }];
+        }
     },
     {
         id: "lop_steam_rank",

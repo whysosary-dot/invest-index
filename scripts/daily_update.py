@@ -414,6 +414,7 @@ def fetch_casinos(content, changes):
 APPSTORE_GAMES = {
     'bd2_ios_rank':   {'ids': {'6450099588'}, 'order': ['tw', 'hk', 'kr', 'jp', 'us']},                 # 브라운더스트2 (네오위즈)
     'nikke_ios_rank': {'ids': {'1585915174', '1630883882'}, 'order': ['jp', 'kr', 'tw', 'hk', 'us']},   # 승리의 여신: 니케 (시프트업) — 대만·홍콩은 앱이 따로
+    'rblx_ios_rank':  {'ids': {'431946152'}, 'order': ['us', 'jp', 'kr', 'tw', 'hk']},                  # 로블록스 (2026-12-26 추가)
 }
 APPSTORE_CN = {'kr': '한국', 'jp': '일본', 'tw': '대만', 'hk': '홍콩', 'us': '미국'}
 
@@ -456,6 +457,7 @@ def fetch_appstore_ranks(content, changes):
 GPLAY_GAMES = {
     'bd2_gp_rank':   {'ids': {'com.neowizgames.game.browndust2'}, 'order': ['tw', 'hk', 'kr', 'jp', 'us']},            # 브라운더스트2 (네오위즈)
     'nikke_gp_rank': {'ids': {'com.proximabeta.nikke', 'com.gamamobi.nikke'}, 'order': ['jp', 'kr', 'tw', 'hk', 'us']},  # 니케 (시프트업) — 대만·홍콩은 앱이 따로
+    'rblx_gp_rank':  {'ids': {'com.roblox.client'}, 'order': ['us', 'jp', 'kr', 'tw', 'hk']},                       # 로블록스 (2026-12-26 추가)
 }
 
 def fetch_gplay_ranks(content, changes):

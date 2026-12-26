@@ -414,6 +414,7 @@ const DATA_UPDATED = "2026-12-27";
 // IND_SCHEDULE: 다음 발표 예정일·지연 판정에 쓰는 규칙. type = daily(매일) · bday(평일) · weekly(dow 0=일) · monthly(day=발표일, lag=몇 달 전 데이터) · quarterly(분기보고서 기한)
 //   dates: 회사·기관이 공지한 확정 발표일(있으면 우선). approx:true = 발표일이 날마다 조금씩 달라 「예상」으로 표시.
 const IND_SCHEDULE = {
+  "exp_jc_pi": {type:"monthly", day:15, lag:1, approx:true, text:"관세청 무역통계 지역별 실적 — 매월 15일경 전월 확정치"},
   "rblx_ccu_top": {type:"daily", text:"로블록스 탐색 차트 — 매일 08:47 스냅샷 (미국 동부 저녁 시간대)"},
   "exp_as_pcb": {type:"monthly", day:15, lag:1, approx:true, text:"관세청 무역통계 지역별 실적 — 매월 15일경 전월 확정치"},
   "exp_cj_pcb": {type:"monthly", day:15, lag:1, approx:true, text:"관세청 무역통계 지역별 실적 — 매월 15일경 전월 확정치"},
@@ -452,7 +453,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"bd2_gp_rank": "2026-12-27", "bd2_ios_rank": "2026-12-27", "clarksons_newbuild": "2026-12-27", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_as_pcb": "2026-12-26", "exp_ca_socket": "2026-12-24", "exp_cj_pcb": "2026-12-26", "exp_cw_engine": "2026-12-24", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-27", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-27", "nikke_ios_rank": "2026-12-27", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-27", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-27", "ship_px_gas": "2026-12-27", "ship_px_tanker": "2026-12-27", "usmto": "2026-12-25"};
+const IND_UPDATED = {"bd2_gp_rank": "2026-12-27", "bd2_ios_rank": "2026-12-27", "clarksons_newbuild": "2026-12-27", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_as_pcb": "2026-12-26", "exp_ca_socket": "2026-12-24", "exp_cj_pcb": "2026-12-26", "exp_cw_engine": "2026-12-24", "exp_jc_pi": "2026-12-26", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-27", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-27", "nikke_ios_rank": "2026-12-27", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-27", "rblx_ccu_top": "2026-12-26", "ship_px_container": "2026-12-27", "ship_px_gas": "2026-12-27", "ship_px_tanker": "2026-12-27", "usmto": "2026-12-25"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -3480,6 +3481,91 @@ const INDICATORS = [
             { label: "2026-09", value: 42.752, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
             { label: "2026-10", value: 29.343, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
             { label: "2026-11", value: 49.062, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+        ],
+        tableHeaders: ["월", "수출액 (백만달러)", "전월비", "전년동월비", "출처"],
+        tableRow(d, i, arr) {
+            const prev = i > 0 ? arr[i - 1] : null;
+            const yoyRef = arr.find(r => { const [y, m] = d.label.split("-"); return r.label === `${parseInt(y) - 1}-${m}`; });
+            const mom = prev && prev.value ? ((d.value - prev.value) / prev.value * 100).toFixed(1) : null;
+            const yoy = yoyRef && yoyRef.value ? ((d.value - yoyRef.value) / yoyRef.value * 100).toFixed(1) : null;
+            return [
+                d.label,
+                { v: d.value.toLocaleString(), align: "right" },
+                { v: mom !== null ? fmtPct(mom) : "–", align: "right", color: pctColor(mom) },
+                { v: yoy !== null ? fmtPct(yoy) : "–", align: "right", color: pctColor(yoy) },
+                { v: `<a href="${d.src}" target="_blank" style="color:var(--accent-blue);text-decoration:none">${d.note}</a>`, isHtml: true },
+            ];
+        }
+    },
+    {
+        id: "exp_jc_pi",
+        name: "진천 폴리이미드 필름 수출 (HS 3920.99)",
+        company: "PI첨단소재",
+        unit: "백만달러",
+        type: "manual",
+        category: "전자소재 · 지역 수출",
+        source: "관세청 무역통계 「지역별 실적」 — 충북 진천군 · HS 3920.99(기타 플라스틱 필름·시트) 수출액, 수리일 기준. PI첨단소재(진천 공장) 분기 매출과 전년 동기 대비 증감률 상관 0.94(15개 분기, Claude 계산). 품목 코드가 폴리이미드 필름만이 아니라 기타 플라스틱 필름 전체라 진천의 다른 업체 물량이 섞여 있고, 구미 공장 수출과 내수는 잡히지 않음. 최근 4분기 수출액은 회사 매출의 약 61%(1달러=1,400원 가정)",
+        color: "#b45309",
+        data: [
+            { label: "2022-01", value: 12.091, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2022-02", value: 14.917, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2022-03", value: 13.582, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2022-04", value: 12.091, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2022-05", value: 13.445, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2022-06", value: 13.141, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2022-07", value: 10.682, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2022-08", value: 13.564, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2022-09", value: 13.693, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2022-10", value: 11.411, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2022-11", value: 8.206, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2022-12", value: 3.050, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2023-01", value: 3.121, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2023-02", value: 7.592, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2023-03", value: 7.189, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2023-04", value: 8.086, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2023-05", value: 8.945, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2023-06", value: 8.468, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2023-07", value: 8.809, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2023-08", value: 10.114, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2023-09", value: 9.488, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2023-10", value: 8.086, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2023-11", value: 8.939, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2023-12", value: 7.509, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2024-01", value: 8.363, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2024-02", value: 5.559, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2024-03", value: 9.072, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2024-04", value: 10.033, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2024-05", value: 14.012, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2024-06", value: 10.480, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2024-07", value: 12.417, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2024-08", value: 12.048, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2024-09", value: 11.608, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2024-10", value: 9.250, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2024-11", value: 10.016, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2024-12", value: 10.710, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2025-01", value: 10.389, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2025-02", value: 10.472, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2025-03", value: 9.747, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2025-04", value: 13.169, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2025-05", value: 10.092, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2025-06", value: 11.837, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2025-07", value: 9.009, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2025-08", value: 11.494, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2025-09", value: 13.424, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2025-10", value: 8.792, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2025-11", value: 7.270, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2025-12", value: 11.614, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2026-01", value: 10.405, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2026-02", value: 7.583, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2026-03", value: 10.604, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2026-04", value: 11.563, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2026-05", value: 11.437, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2026-06", value: 10.399, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2026-07", value: 7.894, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2026-08", value: 7.988, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2026-09", value: 5.695, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2026-10", value: 6.356, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
+            { label: "2026-11", value: 6.929, src: "https://tradedata.go.kr/cts/index.do", note: "관세청 TRASS" },
         ],
         tableHeaders: ["월", "수출액 (백만달러)", "전월비", "전년동월비", "출처"],
         tableRow(d, i, arr) {

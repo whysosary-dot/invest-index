@@ -409,7 +409,7 @@ body{background:var(--bg) !important;color:var(--text) !important;font-family:va
 // ║                                                                ║
 // ╚══════════════════════════════════════════════════════════════════╝
 
-const DATA_UPDATED = "2026-12-28";
+const DATA_UPDATED = "2026-12-29";
 // ─── 지표별 발표 주기·갱신 기록 (2026-12-24 추가) ───
 // IND_SCHEDULE: 다음 발표 예정일·지연 판정에 쓰는 규칙. type = daily(매일) · bday(평일) · weekly(dow 0=일) · monthly(day=발표일, lag=몇 달 전 데이터) · quarterly(분기보고서 기한)
 //   dates: 회사·기관이 공지한 확정 발표일(있으면 우선). approx:true = 발표일이 날마다 조금씩 달라 「예상」으로 표시.
@@ -481,7 +481,7 @@ const IND_SCHEDULE = {
   "nikke_gp_rank": {type:"daily", noStale:true, text:"구글플레이 게임 매출 순위 — 매일 스냅샷 (200위 밖인 날은 점 없음)"}
 };
 // IND_UPDATED: 지표 데이터가 마지막으로 바뀐 날(대시보드 반영일). 갱신 스크립트가 자동으로 기록한다. 기록이 없으면 「—」.
-const IND_UPDATED = {"bd2_gp_rank": "2026-12-28", "bd2_ios_rank": "2026-12-27", "clarksons_newbuild": "2026-12-27", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-25", "enki_chat_daily": "2026-12-24", "exp_as_pcb": "2026-12-26", "exp_bs_fit": "2026-12-26", "exp_ca_socket": "2026-12-24", "exp_cj_ncm": "2026-12-26", "exp_cj_pcb": "2026-12-26", "exp_cw_engine": "2026-12-24", "exp_cw_lf": "2026-12-26", "exp_gb_trx": "2026-12-27", "exp_gj_tr": "2026-12-26", "exp_jc_pi": "2026-12-26", "exp_pt_alfoil": "2026-12-26", "exp_un_f": "2026-12-26", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jja_pax": "2026-12-26", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kdci": "2026-12-26", "kf_009470_853222": "2026-12-27", "kf_010950_271019": "2026-12-27", "kf_024090_721070": "2026-12-27", "kf_036890_843149": "2026-12-27", "kf_041920_901819": "2026-12-27", "kf_049960_210690": "2026-12-27", "kf_055490_391910": "2026-12-28", "kf_058430_721070": "2026-12-27", "kf_066310_854141": "2026-12-28", "kf_066970_284190": "2026-12-27", "kf_096530_382219": "2026-12-27", "kf_145720_902129": "2026-12-27", "kf_171120_392051": "2026-12-28", "kf_179290_902190": "2026-12-27", "kf_183300_848690": "2026-12-27", "kf_206650_300241": "2026-12-27", "kf_225190_900211": "2026-12-28", "kf_247540_284190": "2026-12-27", "kf_393890_392119": "2026-12-27", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-28", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-23", "nikke_gp_rank": "2026-12-28", "nikke_ios_rank": "2026-12-28", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-28", "rblx_ccu_top": "2026-12-27", "ship_px_container": "2026-12-27", "ship_px_gas": "2026-12-27", "ship_px_tanker": "2026-12-27", "usmto": "2026-12-25"};
+const IND_UPDATED = {"bd2_gp_rank": "2026-12-29", "bd2_ios_rank": "2026-12-27", "clarksons_newbuild": "2026-12-27", "dk_amz_bought": "2026-12-24", "dk_amz_rank": "2026-12-24", "dram_spot": "2026-12-29", "enki_chat_daily": "2026-12-24", "exp_as_pcb": "2026-12-26", "exp_bs_fit": "2026-12-26", "exp_ca_socket": "2026-12-24", "exp_cj_ncm": "2026-12-26", "exp_cj_pcb": "2026-12-26", "exp_cw_engine": "2026-12-24", "exp_cw_lf": "2026-12-26", "exp_gb_trx": "2026-12-27", "exp_gj_tr": "2026-12-26", "exp_jc_pi": "2026-12-26", "exp_pt_alfoil": "2026-12-26", "exp_un_f": "2026-12-26", "gkl_casino": "2026-12-26", "hd_ship_orders_m": "2026-12-24", "hd_ship_orders_ytd": "2026-12-24", "jja_pax": "2026-12-26", "jmtba": "2026-12-10", "kb_amz_brand": "2026-12-24", "kb_amz_count": "2026-12-24", "kdci": "2026-12-26", "kf_009470_853222": "2026-12-27", "kf_010950_271019": "2026-12-27", "kf_024090_721070": "2026-12-27", "kf_036890_843149": "2026-12-27", "kf_041920_901819": "2026-12-27", "kf_049960_210690": "2026-12-27", "kf_055490_391910": "2026-12-28", "kf_058430_721070": "2026-12-27", "kf_066310_854141": "2026-12-28", "kf_066970_284190": "2026-12-27", "kf_096530_382219": "2026-12-27", "kf_145720_902129": "2026-12-27", "kf_171120_392051": "2026-12-28", "kf_179290_902190": "2026-12-27", "kf_183300_848690": "2026-12-27", "kf_206650_300241": "2026-12-27", "kf_225190_900211": "2026-12-28", "kf_247540_284190": "2026-12-27", "kf_393890_392119": "2026-12-27", "kto_inbound": "2026-12-26", "lop_steam_rank": "2026-12-29", "lotte_casino": "2026-12-26", "nand_spot": "2026-12-29", "nikke_gp_rank": "2026-12-29", "nikke_ios_rank": "2026-12-29", "paradise_casino": "2026-12-26", "pcb_tw_rev": "2026-12-24", "pubg": "2026-12-29", "rblx_ccu_top": "2026-12-27", "ship_px_container": "2026-12-27", "ship_px_gas": "2026-12-27", "ship_px_tanker": "2026-12-27", "usmto": "2026-12-25"};
 
 
 // ─── 지표 등록 시스템 ───
@@ -3247,6 +3247,7 @@ const INDICATORS = [
             { label: "2026-12-26", value: 154, note: "스팀 글로벌 최고 판매 154위" },
             { label: "2026-12-27", value: 175, note: "스팀 글로벌 최고 판매 175위" },
             { label: "2026-12-28", value: 198, note: "스팀 글로벌 최고 판매 198위" },
+            { label: "2026-12-29", value: 197, note: "스팀 글로벌 최고 판매 197위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
@@ -3254,20 +3255,24 @@ const INDICATORS = [
             { label: "2026-12-26", value: 132, note: "스팀 한국 최고 판매 132위" },
             { label: "2026-12-27", value: 193, note: "스팀 한국 최고 판매 193위" },
             { label: "2026-12-28", value: 127, note: "스팀 한국 최고 판매 127위" },
+            { label: "2026-12-29", value: 133, note: "스팀 한국 최고 판매 133위" },
         ] },
             { name: "미국", data: [
             { label: "2026-12-26", value: 115, note: "스팀 미국 최고 판매 115위" },
             { label: "2026-12-27", value: 141, note: "스팀 미국 최고 판매 141위" },
             { label: "2026-12-28", value: 180, note: "스팀 미국 최고 판매 180위" },
+            { label: "2026-12-29", value: 194, note: "스팀 미국 최고 판매 194위" },
         ] },
             { name: "일본", data: [
             { label: "2026-12-26", value: 280, note: "스팀 일본 최고 판매 280위" },
             { label: "2026-12-27", value: 336, note: "스팀 일본 최고 판매 336위" },
             { label: "2026-12-28", value: 372, note: "스팀 일본 최고 판매 372위" },
+            { label: "2026-12-29", value: 358, note: "스팀 일본 최고 판매 358위" },
         ] },
             { name: "중국", data: [
             { label: "2026-12-26", value: 297, note: "스팀 중국 최고 판매 297위" },
             { label: "2026-12-28", value: 373, note: "스팀 중국 최고 판매 373위" },
+            { label: "2026-12-29", value: 285, note: "스팀 중국 최고 판매 285위" },
         ] }
         ]
     },
@@ -3474,6 +3479,7 @@ const INDICATORS = [
             { label: "2026-12-26", value: 35, note: "구글플레이 대만 게임 매출 35위" },
             { label: "2026-12-27", value: 37, note: "구글플레이 대만 게임 매출 37위" },
             { label: "2026-12-28", value: 38, note: "구글플레이 대만 게임 매출 38위" },
+            { label: "2026-12-29", value: 42, note: "구글플레이 대만 게임 매출 42위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
@@ -3570,6 +3576,7 @@ const INDICATORS = [
             { label: "2026-12-26", value: 20, note: "구글플레이 홍콩 게임 매출 20위" },
             { label: "2026-12-27", value: 24, note: "구글플레이 홍콩 게임 매출 24위" },
             { label: "2026-12-28", value: 27, note: "구글플레이 홍콩 게임 매출 27위" },
+            { label: "2026-12-29", value: 29, note: "구글플레이 홍콩 게임 매출 29위" },
         ] },
             { name: "한국", data: [
             { label: "2026-09-28", value: 91, note: "구글플레이 한국 게임 매출 91위 (센서타워 집계)" },
@@ -3632,6 +3639,7 @@ const INDICATORS = [
             { label: "2026-12-26", value: 108, note: "구글플레이 한국 게임 매출 108위" },
             { label: "2026-12-27", value: 113, note: "구글플레이 한국 게임 매출 113위" },
             { label: "2026-12-28", value: 114, note: "구글플레이 한국 게임 매출 114위" },
+            { label: "2026-12-29", value: 117, note: "구글플레이 한국 게임 매출 117위" },
         ] },
             { name: "일본", data: [
             { label: "2026-09-28", value: 83, note: "구글플레이 일본 게임 매출 83위 (센서타워 집계)" },
@@ -3685,6 +3693,7 @@ const INDICATORS = [
             { label: "2026-12-26", value: 124, note: "구글플레이 일본 게임 매출 124위" },
             { label: "2026-12-27", value: 131, note: "구글플레이 일본 게임 매출 131위" },
             { label: "2026-12-28", value: 138, note: "구글플레이 일본 게임 매출 138위" },
+            { label: "2026-12-29", value: 146, note: "구글플레이 일본 게임 매출 146위" },
         ] },
             { name: "미국", data: [
             { label: "2026-12-04", value: 173, note: "구글플레이 미국 게임 매출 173위 (센서타워 집계)" },
@@ -3805,6 +3814,7 @@ const INDICATORS = [
             { label: "2026-12-25", value: 64, note: "앱스토어 일본 게임 매출 64위" },
             { label: "2026-12-26", value: 68, note: "앱스토어 일본 게임 매출 68위" },
             { label: "2026-12-28", value: 45, note: "앱스토어 일본 게임 매출 45위" },
+            { label: "2026-12-29", value: 50, note: "앱스토어 일본 게임 매출 50위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
@@ -4035,6 +4045,7 @@ const INDICATORS = [
                 { label: "2026-12-24", value: 76, note: "앱스토어 홍콩 게임 매출 76위" },
             { label: "2026-12-27", value: 80, note: "앱스토어 홍콩 게임 매출 80위" },
             { label: "2026-12-28", value: 80, note: "앱스토어 홍콩 게임 매출 80위" },
+            { label: "2026-12-29", value: 64, note: "앱스토어 홍콩 게임 매출 64위" },
         ] },
             { name: "미국", data: [
             { label: "2026-10-07", value: 95, note: "앱스토어 미국 게임 매출 95위 (센서타워 집계)" },
@@ -4179,6 +4190,7 @@ const INDICATORS = [
             { label: "2026-12-26", value: 30, note: "구글플레이 일본 게임 매출 30위" },
             { label: "2026-12-27", value: 33, note: "구글플레이 일본 게임 매출 33위" },
             { label: "2026-12-28", value: 36, note: "구글플레이 일본 게임 매출 36위" },
+            { label: "2026-12-29", value: 35, note: "구글플레이 일본 게임 매출 35위" },
             // ↑ 새 데이터를 여기에 추가 (매일 자동)
         ],
         products: [
@@ -4275,6 +4287,7 @@ const INDICATORS = [
             { label: "2026-12-26", value: 35, note: "구글플레이 한국 게임 매출 35위" },
             { label: "2026-12-27", value: 34, note: "구글플레이 한국 게임 매출 34위" },
             { label: "2026-12-28", value: 34, note: "구글플레이 한국 게임 매출 34위" },
+            { label: "2026-12-29", value: 34, note: "구글플레이 한국 게임 매출 34위" },
         ] },
             { name: "대만", data: [
             { label: "2026-09-28", value: 39, note: "구글플레이 대만 게임 매출 39위 (센서타워 집계)" },
@@ -4369,6 +4382,7 @@ const INDICATORS = [
             { label: "2026-12-26", value: 71, note: "구글플레이 대만 게임 매출 71위" },
             { label: "2026-12-27", value: 74, note: "구글플레이 대만 게임 매출 74위" },
             { label: "2026-12-28", value: 71, note: "구글플레이 대만 게임 매출 71위" },
+            { label: "2026-12-29", value: 69, note: "구글플레이 대만 게임 매출 69위" },
         ] },
             { name: "홍콩", data: [
             { label: "2026-09-28", value: 27, note: "구글플레이 홍콩 게임 매출 27위 (센서타워 집계)" },
@@ -4463,6 +4477,7 @@ const INDICATORS = [
             { label: "2026-12-26", value: 81, note: "구글플레이 홍콩 게임 매출 81위" },
             { label: "2026-12-27", value: 87, note: "구글플레이 홍콩 게임 매출 87위" },
             { label: "2026-12-28", value: 90, note: "구글플레이 홍콩 게임 매출 90위" },
+            { label: "2026-12-29", value: 85, note: "구글플레이 홍콩 게임 매출 85위" },
         ] },
             { name: "미국", data: [
             { label: "2026-09-28", value: 46, note: "구글플레이 미국 게임 매출 46위 (센서타워 집계)" },
@@ -4557,6 +4572,7 @@ const INDICATORS = [
             { label: "2026-12-26", value: 113, note: "구글플레이 미국 게임 매출 113위" },
             { label: "2026-12-27", value: 111, note: "구글플레이 미국 게임 매출 111위" },
             { label: "2026-12-28", value: 109, note: "구글플레이 미국 게임 매출 109위" },
+            { label: "2026-12-29", value: 109, note: "구글플레이 미국 게임 매출 109위" },
         ] }
         ],
         tableHeaders: ["날짜", "일본 순위", "비고"],
@@ -4724,6 +4740,7 @@ const INDICATORS = [
             { label: "2026-12-26", value: 241014, note: "스팀 동접 스냅샷 (05:00 KST)" },
             { label: "2026-12-27", value: 261153, note: "스팀 동접 스냅샷 (05:00 KST)" },
             { label: "2026-12-28", value: 228046, note: "스팀 동접 스냅샷 (05:00 KST)" },
+            { label: "2026-12-29", value: 216129, note: "스팀 동접 스냅샷 (05:00 KST)" },
             // ↑ 새 데이터를 여기에 추가
         ],
         tableHeaders: ["월", "피크 동접", "전월비", "출처"],
@@ -7635,6 +7652,7 @@ const INDICATORS = [
             { label: "2026-12-22", value: 50.167, note: "DDR5 16Gb 4800/5600 Avg" },
             { label: "2026-12-23", value: 49.50, note: "DDR5 16Gb 4800/5600 Avg" },
             { label: "2026-12-24", value: 49.167, note: "DDR5 16Gb 4800/5600 Avg" },
+            { label: "2026-12-28", value: 49.167, note: "DDR5 16Gb 4800/5600 Avg" },
             // ↑ 새 데이터를 여기에 추가
         ],
         // 전체 품목 스냅샷 — 상세 테이블용
@@ -7771,6 +7789,7 @@ const INDICATORS = [
             { label: "2026-12-22", value: 50.167, note: "Session Avg" },
             { label: "2026-12-23", value: 49.50, note: "Session Avg" },
             { label: "2026-12-24", value: 49.167, note: "Session Avg" },
+            { label: "2026-12-28", value: 49.167, note: "Session Avg" },
         ]
             },
             {
@@ -7924,6 +7943,7 @@ const INDICATORS = [
             { label: "2026-12-22", value: 30.00, note: "Session Avg" },
             { label: "2026-12-23", value: 29.90, note: "Session Avg" },
             { label: "2026-12-24", value: 29.75, note: "Session Avg" },
+            { label: "2026-12-28", value: 29.65, note: "Session Avg" },
         ]
             },
             {
@@ -8075,6 +8095,7 @@ const INDICATORS = [
             { label: "2026-12-22", value: 66.00, note: "Session Avg" },
             { label: "2026-12-23", value: 65.50, note: "Session Avg" },
             { label: "2026-12-24", value: 64.875, note: "Session Avg" },
+            { label: "2026-12-28", value: 64.50, note: "Session Avg" },
         ]
             },
             {
@@ -8226,6 +8247,7 @@ const INDICATORS = [
             { label: "2026-12-22", value: 10.313, note: "Session Avg" },
             { label: "2026-12-23", value: 10.20, note: "Session Avg" },
             { label: "2026-12-24", value: 10.10, note: "Session Avg" },
+            { label: "2026-12-28", value: 10.10, note: "Session Avg" },
         ]
             },
             {
@@ -8377,6 +8399,7 @@ const INDICATORS = [
             { label: "2026-12-22", value: 38.56, note: "Session Avg" },
             { label: "2026-12-23", value: 38.30, note: "Session Avg" },
             { label: "2026-12-24", value: 38.10, note: "Session Avg" },
+            { label: "2026-12-28", value: 38.10, note: "Session Avg" },
         ]
             },
             {
@@ -8528,6 +8551,7 @@ const INDICATORS = [
             { label: "2026-12-22", value: 4.34, note: "Session Avg" },
             { label: "2026-12-23", value: 4.28, note: "Session Avg" },
             { label: "2026-12-24", value: 4.236, note: "Session Avg" },
+            { label: "2026-12-28", value: 4.21, note: "Session Avg" },
         ]
             },
             {
@@ -8676,6 +8700,7 @@ const INDICATORS = [
             { label: "2026-12-22", value: 13.849, note: "Session Avg" },
             { label: "2026-12-23", value: 13.849, note: "Session Avg" },
             { label: "2026-12-24", value: 13.849, note: "Session Avg" },
+            { label: "2026-12-28", value: 13.849, note: "Session Avg" },
         ]
             },
         ],
@@ -8729,6 +8754,7 @@ const INDICATORS = [
             { label: "2026-11-30", value: 44.902, note: "MLC 64Gb Avg" },
             { label: "2026-12-07", value: 45.087, note: "MLC 64Gb 8GBx8 Avg" },
             { label: "2026-12-14", value: 45.333, note: "MLC 64Gb 8GBx8 Avg" },
+            { label: "2026-12-21", value: 45.326, note: "MLC 64Gb 8GBx8 Avg" },
             // ↑ 새 데이터를 여기에 추가
         ],
         // 전체 품목 스냅샷 — 상세 테이블용
@@ -8773,6 +8799,7 @@ const INDICATORS = [
             { label: "2026-11-30", value: 4.595, note: "Session Avg" },
             { label: "2026-12-07", value: 4.59, note: "Avg" },
             { label: "2026-12-14", value: 4.588, note: "Session Avg" },
+            { label: "2026-12-21", value: 4.588, note: "Session Avg" },
         ]
             },
             {
@@ -8814,6 +8841,7 @@ const INDICATORS = [
             { label: "2026-11-30", value: 3.338, note: "Session Avg" },
             { label: "2026-12-07", value: 3.338, note: "Avg" },
             { label: "2026-12-14", value: 3.335, note: "Session Avg" },
+            { label: "2026-12-21", value: 3.323, note: "Session Avg" },
         ]
             },
             {
@@ -8854,6 +8882,7 @@ const INDICATORS = [
             { label: "2026-11-30", value: 44.902, note: "Session Avg" },
             { label: "2026-12-07", value: 45.087, note: "Avg" },
             { label: "2026-12-14", value: 45.333, note: "Session Avg" },
+            { label: "2026-12-21", value: 45.326, note: "Session Avg" },
         ]
             },
             {
@@ -8896,6 +8925,7 @@ const INDICATORS = [
             { label: "2026-11-30", value: 21.067, note: "Session Avg" },
             { label: "2026-12-07", value: 21.20, note: "Avg" },
             { label: "2026-12-14", value: 21.283, note: "Session Avg" },
+            { label: "2026-12-21", value: 21.317, note: "Session Avg" },
         ]
             },
             // ── Memory Card Spot ──
@@ -8933,6 +8963,7 @@ const INDICATORS = [
             { label: "2026-11-23", value: 2.30 },
             { label: "2026-11-30", value: 2.20, note: "Session Avg" },
             { label: "2026-12-14", value: 2.05, note: "Session Avg" },
+            { label: "2026-12-21", value: 2.05, note: "Session Avg" },
         ]
             },
             {
@@ -8969,6 +9000,7 @@ const INDICATORS = [
             { label: "2026-11-23", value: 3.25 },
             { label: "2026-11-30", value: 3.10, note: "Session Avg" },
             { label: "2026-12-14", value: 2.80, note: "Session Avg" },
+            { label: "2026-12-21", value: 2.80, note: "Session Avg" },
         ]
             },
             {
@@ -9005,6 +9037,7 @@ const INDICATORS = [
             { label: "2026-11-23", value: 4.75 },
             { label: "2026-11-30", value: 4.55, note: "Session Avg" },
             { label: "2026-12-14", value: 4.05, note: "Session Avg" },
+            { label: "2026-12-21", value: 3.90, note: "Session Avg" },
         ]
             },
             {
@@ -9040,6 +9073,7 @@ const INDICATORS = [
             { label: "2026-11-23", value: 9.50 },
             { label: "2026-11-30", value: 9.10, note: "Session Avg" },
             { label: "2026-12-14", value: 8.65, note: "Session Avg" },
+            { label: "2026-12-21", value: 8.40, note: "Session Avg" },
         ]
             },
             { name: "TLC 512Gb 웨이퍼", data: [
@@ -9074,7 +9108,8 @@ const INDICATORS = [
                 { label: "2026-11-30", value: 12.659, note: "TrendForce 주간 기사 — 기사 수치" },
                 { label: "2026-12-07", value: 10.069, note: "TrendForce 주간 기사 — 기사 수치" },
                 { label: "2026-12-14", value: 9.375, note: "TrendForce 주간 기사 — 기사 수치" },
-            ] }
+            { label: "2026-12-21", value: 9.236, note: "Session Avg" },
+        ] }
         ],
     },
     {"id": "usmto", "mainName": "미국 공작기계 주문 (USMTO)", "name": "미국 공작기계 주문 (USMTO, 월)", "company": "DN오토모티브", "unit": "백만달러", "type": "manual", "category": "기계 · 미국 주문", "source": "AMT(미국제조기술협회) USMTO 월간 보도자료 — 금속가공 기계(절삭·성형) 신규 주문액, 수입 장비 포함. 각 월 최초 발표치. 2025년 1·2월은 원 발표치를 못 찾아 1분기 합계·전월 대비 증가율로 역산(주황)", "color": "#7c3aed", "noInterp": true, "warn": "AMT는 이후 달에 과거 수치를 수정합니다(예: 2025-07 최초 387.3, 2026-07 전년 대비 증가율로 역산하면 약 390). 업종별(항공우주·하청 가공업체) 금액은 보도자료에 문장으로만 나와서 각 점의 설명에 적었습니다. DN 미주 매출의 선행지표로 쓰되, DN 점유율은 별개입니다.", "desc": "매월 둘째 주 월요일 무렵 전전월분 발표(예: 10월분 12/14). 9월은 IMTS(2년마다 짝수 해) 효과로 튑니다.", "data": [{"label": "2025-01", "value": 354.7, "note": "1분기 합계 1,256.0 − 3월 515.8 − 2월 385.5 (Claude 계산, 원 발표치 미확인)", "derived": true, "src": "https://www.mta.org.uk/resources/us-market-orders-march-2025/"}, {"label": "2025-02", "value": 385.5, "note": "3월 515.8 ÷ (1 + 전월 대비 33.8%) (Claude 계산, 원 발표치 미확인)", "derived": true, "src": "https://www.inddist.com/economy/news/22940964/machinery-demand-keeps-momentum-ahead-of-rising-economic-uncertainty"}, {"label": "2025-03", "value": 515.8, "note": "AMT 발표 (2025-05-12) · 전년 대비 +20.5% · 항공우주 업체 주문 사상 최고", "derived": false, "src": "https://www.mdm.com/news/research/economic-trends/u-s-metalworking-machinery-orders-jump-to-highest-monthly-value-in-2-years/"}, {"label": "2025-04", "value": 444.9, "note": "AMT 발표 (2025-06-09) · 전월 대비 −12.7% · 전년 대비 약 +40%", "derived": false, "src": "https://amtonline.org/article/machinery-orders-continue-upswing-despite-typical-april-decline"}, {"label": "2025-05", "value": 392.7, "note": "AMT 발표 (2025-07-14) · 전월 대비 −11.8%", "derived": false, "src": "https://amtonline.org/article/machinery-orders-slow-in-may-while-preserving-year-over-year-gains"}, {"label": "2025-06", "value": 429.2, "note": "AMT 발표 (2025-08)", "derived": false, "src": "https://www.amtonline.org/article/machinery-orders-show-resilience-in-august-despite-mounting-headwinds"}, {"label": "2025-07", "value": 387.3, "note": "AMT 발표 (2025-09-08) · 전월 대비 −9.5% · 전년 대비 +20.1%", "derived": false, "src": "https://amtonline.org/article/machinery-orders-dip-against-stronger-year-over-year-gains"}, {"label": "2025-08", "value": 529.4, "note": "AMT 발표 (2025-10-13) · 전월 대비 +36.2% · 항공우주 업체 주문 전월 대비 −20%", "derived": false, "src": "https://www.amtonline.org/article/machinery-orders-show-resilience-in-august-despite-mounting-headwinds"}, {"label": "2025-09", "value": 493.1, "note": "AMT 발표 (2025-11-10) · 전월 대비 −7.2% · 전년 대비 +11%", "derived": false, "src": "https://www.amtonline.org/article/us-machinery-orders-slow-from-august-remain-elevated-in-september-2025"}, {"label": "2025-10", "value": 538.9, "note": "AMT 발표 (2025-12-08) · 전월 대비 +9% · 전년 대비 +40.3%", "derived": false, "src": "https://amtonline.org/article/us-metalworking-machinery-orders-surge-40-year-over-year-in-october"}, {"label": "2025-11", "value": 437.9, "note": "AMT 발표 (2026-01-12) · 전월 대비 −19.6% · 전년 대비 −0.5%", "derived": false, "src": "https://amtonline.org/article/after-a-better-than-usual-november-2025-orders-beat-2024-in-11-months"}, {"label": "2025-12", "value": 814.3, "note": "AMT 발표 (2026-02-09) · 월간 사상 최고(당시)", "derived": false, "src": "https://amtonline.org/article/manufacturing-technology-orders-set-record-in-december-2025"}, {"label": "2026-01", "value": 441.4, "note": "AMT 발표 (2026-03-09) · 전년 대비 +24.4%", "derived": false, "src": "https://amtonline.org/topic/intelligence/usmto-press-releases"}, {"label": "2026-02", "value": 488.9, "note": "AMT 발표 (2026-04-13) · 전년 대비 +27.4%", "derived": false, "src": "https://amtonline.org/topic/intelligence/usmto-press-releases"}, {"label": "2026-03", "value": 681.3, "note": "AMT 발표 (2026-05-11) · 전년 대비 +31.5%", "derived": false, "src": "https://amtonline.org/topic/intelligence/usmto-press-releases"}, {"label": "2026-04", "value": 593.6, "note": "AMT 발표 (2026-06-08) · 전년 대비 +33.2%", "derived": false, "src": "https://amtonline.org/topic/intelligence/usmto-press-releases"}, {"label": "2026-05", "value": 583.4, "note": "AMT 발표 (2026-07-13) · 전년 대비 +47.8%", "derived": false, "src": "https://amtonline.org/topic/intelligence/usmto-press-releases"}, {"label": "2026-06", "value": 672.7, "note": "AMT 발표 (2026-08-10) · 전년 대비 +56.8% · 상반기 사상 최대", "derived": false, "src": "https://amtonline.org/topic/intelligence/usmto-press-releases"}, {"label": "2026-07", "value": 605.8, "note": "AMT 발표 (2026-09-13) · 전년 대비 +55.2%", "derived": false, "src": "https://amtonline.org/topic/intelligence/usmto-press-releases"}, {"label": "2026-08", "value": 732.9, "note": "AMT 발표 (2026-10-12) · 전년 대비 +36.3% · AMT: OEM, 특히 항공우주가 성장 견인", "derived": false, "src": "https://www.inddist.com/economy/news/22976245/metalworking-machinery-orders-up-over-36-in-august"}, {"label": "2026-09", "value": 1007.3, "note": "AMT 발표 (2026-11-09) · 전년 대비 +101.7% · IMTS 포함 월간 사상 최고", "derived": false, "src": "https://amtonline.org/topic/intelligence/usmto-press-releases"}, {"label": "2026-10", "value": 855.1, "note": "AMT 발표 (2026-12-14) · 전월 대비 −14.9% · 전년 대비 +54.0%", "derived": false, "src": "https://amtonline.org/topic/intelligence/usmto-press-releases"}]},
